@@ -88,7 +88,23 @@ class _MagicAdaptiveAppState extends State<MagicAdaptiveApp>
 
   /// Window or viewport was resized, or the device was rotated.
   @override
-  void didChangeMetrics() => _invalidate();
+  void didChangeMetrics() {
+    _invalidate();
+    if (mounted && MagicAdaptiveRegistry.hasContextFreeReaders) {
+      _markContextFreeDescendants(context as Element);
+    }
+  }
+
+  void _markContextFreeDescendants(Element root) {
+    void visit(Element element) {
+      if (element is ComponentElement) {
+        element.markNeedsBuild();
+      }
+      element.visitChildren(visit);
+    }
+
+    root.visitChildren(visit);
+  }
 
   /// The user changed their system font size.
   ///

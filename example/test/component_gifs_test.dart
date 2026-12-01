@@ -107,8 +107,15 @@ void main() {
         Wrap(
           spacing: 10,
           children: <Widget>[
-            MGButton(pill: true, onPressed: () {}, child: const Text('Save Changes')),
-            MGButton(isPrimary: false, pill: true, onPressed: () {}, child: const Text('Cancel')),
+            MGButton(
+                pill: true,
+                onPressed: () {},
+                child: const Text('Save Changes')),
+            MGButton(
+                isPrimary: false,
+                pill: true,
+                onPressed: () {},
+                child: const Text('Cancel')),
             MGIconButton(
               icon: Icons.notifications_none_rounded,
               variant: MagicIconButtonVariant.filled,
@@ -137,7 +144,11 @@ void main() {
               onPressed: () {},
               child: const Text('Saving...'),
             ),
-            MGButton(isPrimary: false, pill: true, onPressed: () {}, child: const Text('Cancel')),
+            MGButton(
+                isPrimary: false,
+                pill: true,
+                onPressed: () {},
+                child: const Text('Cancel')),
           ],
         ),
       ),
@@ -154,8 +165,15 @@ void main() {
         Wrap(
           spacing: 10,
           children: <Widget>[
-            MGButton(pill: true, onPressed: () {}, child: const Text('Save Changes')),
-            MGButton(isPrimary: false, pill: true, onPressed: () {}, child: const Text('Cancel')),
+            MGButton(
+                pill: true,
+                onPressed: () {},
+                child: const Text('Save Changes')),
+            MGButton(
+                isPrimary: false,
+                pill: true,
+                onPressed: () {},
+                child: const Text('Cancel')),
             MGIconButton(
               icon: Icons.notifications_none_rounded,
               variant: MagicIconButtonVariant.filled,
@@ -197,7 +215,8 @@ void main() {
   }
 
   // 3. MGDataTable: Mobile stacked cards <-> Desktop full-width table
-  const columns = <MagicTableColumn<({String id, String name, String status, String amount})>>[
+  const columns = <MagicTableColumn<
+      ({String id, String name, String status, String amount})>>[
     MagicTableColumn(label: 'ID', cellBuilder: _idCell),
     MagicTableColumn(label: 'Account', cellBuilder: _nameCell),
     MagicTableColumn(label: 'Status', cellBuilder: _statusCell),
@@ -397,11 +416,13 @@ Widget _idCell(({String id, String name, String status, String amount}) r) =>
     Text(r.id);
 Widget _nameCell(({String id, String name, String status, String amount}) r) =>
     Text(r.name, style: const TextStyle(fontWeight: FontWeight.w600));
-Widget _statusCell(({String id, String name, String status, String amount}) r) =>
+Widget _statusCell(
+        ({String id, String name, String status, String amount}) r) =>
     MGBadge(
       r.status,
       tone: r.status == 'Active' ? MGTone.success : MGTone.warning,
       dot: true,
     );
-Widget _amountCell(({String id, String name, String status, String amount}) r) =>
+Widget _amountCell(
+        ({String id, String name, String status, String amount}) r) =>
     Text(r.amount);

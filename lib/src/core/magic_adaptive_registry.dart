@@ -32,6 +32,15 @@ class MagicAdaptiveRegistry {
   static final Map<int, Map<Object, _ViewEntry>> _entriesPerView =
       <int, Map<Object, _ViewEntry>>{};
   static int _primaryViewId = 0;
+  static bool _hasContextFreeReaders = false;
+
+  /// Whether any context-free `mg.dart` sizing getter has been read.
+  static bool get hasContextFreeReaders => _hasContextFreeReaders;
+
+  /// Marks that a context-free `mg.dart` sizing getter was read during build.
+  static void markContextFreeRead() {
+    _hasContextFreeReaders = true;
+  }
 
   static _ViewEntry? _latestFor(int viewId) {
     final owners = _entriesPerView[viewId];
@@ -105,5 +114,6 @@ class MagicAdaptiveRegistry {
   static void reset() {
     _entriesPerView.clear();
     _primaryViewId = 0;
+    _hasContextFreeReaders = false;
   }
 }

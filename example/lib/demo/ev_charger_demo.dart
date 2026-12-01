@@ -356,12 +356,12 @@ class _EvChargerStationScreenState extends State<EvChargerStationScreen> {
                             .textTheme
                             .headlineMedium
                             ?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.6,
-                              fontFeatures: const <FontFeature>[
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.6,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 14),
                       Row(
@@ -561,9 +561,10 @@ class _EvChargerStationScreenState extends State<EvChargerStationScreen> {
                     children: <Widget>[
                       Text(
                         'Total Charged',
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.labelMedium?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -572,11 +573,11 @@ class _EvChargerStationScreenState extends State<EvChargerStationScreen> {
                             .textTheme
                             .headlineMedium
                             ?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontFeatures: const <FontFeature>[
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const <FontFeature>[
+                            FontFeature.tabularFigures(),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -701,7 +702,8 @@ class _EvChargerStationScreenState extends State<EvChargerStationScreen> {
                 MagicSwitchTile(
                   icon: Icons.notifications_active_outlined,
                   title: 'Session completion alerts',
-                  subtitle: 'Notify when charge reaches target or idle fee nears',
+                  subtitle:
+                      'Notify when charge reaches target or idle fee nears',
                   value: _pushAlerts,
                   onChanged: (v) => setState(() => _pushAlerts = v),
                 ),

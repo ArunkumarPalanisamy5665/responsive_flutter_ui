@@ -33,9 +33,7 @@ class _MagicCarouselState extends State<MagicCarousel> {
     );
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void _syncController() {
     final fraction = _fractionFor(context);
     if (_controller == null || _controller!.viewportFraction != fraction) {
       _controller?.dispose();
@@ -43,6 +41,35 @@ class _MagicCarouselState extends State<MagicCarousel> {
         initialPage: _page,
         viewportFraction: fraction,
       );
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncController();
+  }
+
+  @override
+  void didUpdateWidget(covariant MagicCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final maxPage = widget.items.isEmpty ? 0 : widget.items.length - 1;
+    if (_page > maxPage) {
+      _page = maxPage;
+    }
+    _syncController();
+    if (_controller != null &&
+        _controller!.hasClients &&
+        widget.items.isNotEmpty) {
+      final current = _controller!.page?.round() ?? _page;
+      if (current != _page) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || _controller == null || !_controller!.hasClients) {
+            return;
+          }
+          _controller!.jumpToPage(_page);
+        });
+      }
     }
   }
 
@@ -85,8 +112,8 @@ class _MagicCarouselState extends State<MagicCarousel> {
                 ),
               ),
               if (!context.isCompact && widget.items.length > 1) ...<Widget>[
-                Positioned(
-                  left: 8,
+                PositionedDirectional(
+                  start: 8,
                   child: MagicIconButton(
                     icon: Icons.chevron_left_rounded,
                     circular: true,
@@ -95,8 +122,8 @@ class _MagicCarouselState extends State<MagicCarousel> {
                     onPressed: _page > 0 ? () => _goTo(_page - 1) : null,
                   ),
                 ),
-                Positioned(
-                  right: 8,
+                PositionedDirectional(
+                  end: 8,
                   child: MagicIconButton(
                     icon: Icons.chevron_right_rounded,
                     circular: true,

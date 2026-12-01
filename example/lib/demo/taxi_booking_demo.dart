@@ -407,8 +407,7 @@ class _TaxiBookingScreenState extends State<TaxiBookingScreen> {
 
   Widget _buildPromoBanner(BuildContext context, bool isDark) {
     final scheme = Theme.of(context).colorScheme;
-    final bgColor =
-        isDark ? const Color(0xFF332612) : _kPromoBgLight;
+    final bgColor = isDark ? const Color(0xFF332612) : _kPromoBgLight;
     final inkColor = isDark ? Colors.white : _kInk;
 
     return Padding(
@@ -599,9 +598,8 @@ class _TaxiBookingScreenState extends State<TaxiBookingScreen> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: selected
-                      ? (isDark ? _kAmber : _kInk)
-                      : scheme.onSurface,
+                  color:
+                      selected ? (isDark ? _kAmber : _kInk) : scheme.onSurface,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   height: 1.2,
                 ),
@@ -615,8 +613,7 @@ class _TaxiBookingScreenState extends State<TaxiBookingScreen> {
 
   Widget _buildSendParcelCard(BuildContext context, bool isDark) {
     final scheme = Theme.of(context).colorScheme;
-    final bgColor =
-        isDark ? scheme.surfaceContainerHigh : _kParcelBgLight;
+    final bgColor = isDark ? scheme.surfaceContainerHigh : _kParcelBgLight;
 
     return AdaptiveCard(
       outlined: false,
@@ -965,7 +962,11 @@ class _TaxiBookingScreenState extends State<TaxiBookingScreen> {
 
   Widget _buildBottomBar(BuildContext context) {
     const items = <({IconData icon, IconData activeIcon, String label})>[
-      (icon: Icons.home_outlined, activeIcon: Icons.home_rounded, label: 'Home'),
+      (
+        icon: Icons.home_outlined,
+        activeIcon: Icons.home_rounded,
+        label: 'Home'
+      ),
       (
         icon: Icons.directions_car_outlined,
         activeIcon: Icons.directions_car_rounded,
@@ -990,7 +991,8 @@ class _TaxiBookingScreenState extends State<TaxiBookingScreen> {
         color: _kDarkNav,
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      padding: EdgeInsets.fromLTRB(8, 10, 8, bottomInset > 0 ? bottomInset : 10),
+      padding:
+          EdgeInsets.fromLTRB(8, 10, 8, bottomInset > 0 ? bottomInset : 10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List<Widget>.generate(items.length, (index) {

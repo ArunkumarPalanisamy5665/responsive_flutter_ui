@@ -1,6 +1,7 @@
 name: magic_adaptive_ui
-description: Zero-dependency responsive and adaptive UI engine for Flutter. Fluid typography, smart grids and flexes, adaptive navigation, M3 design presets and a live debug HUD.
+description: Responsive and adaptive UI engine for Flutter with fluid typography, smart grids and flexes, adaptive navigation, M3 design presets and a live debug HUD.
 version: 1.0.0
+publish_to: none
 # No homepage/repository/issue_tracker yet. pub.dev awards a few points for a
 # verifiable repository link, so add them once a public repo exists:
 #   homepage: https://<host>/<owner>/magic_adaptive_ui

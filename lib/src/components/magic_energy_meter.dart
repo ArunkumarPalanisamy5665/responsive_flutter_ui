@@ -59,8 +59,8 @@ class _ArcPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
 
-    canvas.drawArc(
-        rect, _startAngle, _sweepTotal * progress.clamp(0.0, 1.0), false, fillPaint);
+    canvas.drawArc(rect, _startAngle, _sweepTotal * progress.clamp(0.0, 1.0),
+        false, fillPaint);
   }
 
   @override
@@ -167,8 +167,7 @@ class _MagicEnergyMeterState extends State<MagicEnergyMeter>
     );
   }
 
-  double get _progress =>
-      (widget.value / widget.maxValue).clamp(0.0, 1.0);
+  double get _progress => (widget.value / widget.maxValue).clamp(0.0, 1.0);
 
   @override
   void didUpdateWidget(MagicEnergyMeter old) {
@@ -280,8 +279,7 @@ class _LiveHeader extends StatelessWidget {
               ),
         ),
         Container(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
             color: const Color(0xFF22C55E).withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(100),
@@ -300,12 +298,11 @@ class _LiveHeader extends StatelessWidget {
               const SizedBox(width: 5),
               Text(
                 'Live',
-                style:
-                    Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: const Color(0xFF22C55E),
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.3,
-                        ),
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: const Color(0xFF22C55E),
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.3,
+                    ),
               ),
             ],
           ),

@@ -71,8 +71,7 @@ class _DonutPainter extends CustomPainter {
     for (int i = 0; i < segments.length; i++) {
       final seg = segments[i];
       final fraction = seg.value / total;
-      final sweep =
-          (2 * math.pi * fraction * animationValue) - gapRad;
+      final sweep = (2 * math.pi * fraction * animationValue) - gapRad;
 
       if (sweep <= 0) {
         currentAngle += 2 * math.pi * fraction * animationValue;
@@ -80,13 +79,10 @@ class _DonutPainter extends CustomPainter {
       }
 
       final isSelected = selectedIndex == i;
-      final effectiveStroke =
-          isSelected ? strokeWidth + 4 : strokeWidth;
+      final effectiveStroke = isSelected ? strokeWidth + 4 : strokeWidth;
 
       final paint = Paint()
-        ..color = isSelected
-            ? seg.color
-            : seg.color.withValues(alpha: 0.85)
+        ..color = isSelected ? seg.color : seg.color.withValues(alpha: 0.85)
         ..style = PaintingStyle.stroke
         ..strokeWidth = effectiveStroke
         ..strokeCap = StrokeCap.round;
@@ -370,8 +366,7 @@ class _Legend extends StatelessWidget {
           onTap: () => onTap(i),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: isSelected
                   ? seg.color.withValues(alpha: 0.15)
@@ -394,7 +389,7 @@ class _Legend extends StatelessWidget {
                   Container(
                     width: 8,
                     height: 8,
-                    margin: const EdgeInsets.only(right: 6),
+                    margin: const EdgeInsetsDirectional.only(end: 6),
                     decoration: BoxDecoration(
                       color: seg.color,
                       shape: BoxShape.circle,
@@ -403,9 +398,8 @@ class _Legend extends StatelessWidget {
                 Text(
                   seg.label,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        fontWeight: isSelected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+                        fontWeight:
+                            isSelected ? FontWeight.w700 : FontWeight.w500,
                         color: isSelected
                             ? scheme.onSurface
                             : scheme.onSurface.withValues(alpha: 0.65),

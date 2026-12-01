@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../extensions/context_extensions.dart';
 
@@ -63,6 +65,10 @@ class AdaptiveScaffold extends StatefulWidget {
     this.collapsibleSidebar = false,
     this.initialSidebarCollapsed = false,
     this.maxBottomBarDestinations = 5,
+    this.moreLabel = 'More',
+    this.moreTooltip = 'More destinations',
+    this.expandSidebarTooltip = 'Expand sidebar',
+    this.collapseSidebarTooltip = 'Collapse sidebar',
     this.useSafeArea = true,
     this.backgroundColor,
   })  : assert(
@@ -126,6 +132,18 @@ class AdaptiveScaffold extends StatefulWidget {
   /// Material 3 specifies three to five destinations for a bottom bar; beyond
   /// that, labels crowd and touch targets shrink.
   final int maxBottomBarDestinations;
+
+  /// Label for the overflow "More" destination on compact bottom navigation.
+  final String moreLabel;
+
+  /// Tooltip for the overflow "More" destination on compact bottom navigation.
+  final String moreTooltip;
+
+  /// Tooltip for expanding a collapsed desktop sidebar.
+  final String expandSidebarTooltip;
+
+  /// Tooltip for collapsing an expanded desktop sidebar.
+  final String collapseSidebarTooltip;
 
   /// Whether to inset the body and side navigation for system intrusions
   /// (notches, status bars, rounded corners).
@@ -210,10 +228,9 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
         );
 
     if (!widget._hasOverflowDestinations) {
-      final clamped =
-          widget.selectedIndex < widget.destinations.length
-              ? widget.selectedIndex
-              : 0;
+      final clamped = widget.selectedIndex < widget.destinations.length
+          ? widget.selectedIndex
+          : 0;
       return wrapBorder(
         NavigationBar(
           selectedIndex: clamped,
@@ -257,10 +274,10 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
               label: d.label,
               tooltip: d.tooltip,
             ),
-          const NavigationDestination(
-            icon: Icon(Icons.more_horiz_rounded),
-            label: 'More',
-            tooltip: 'More destinations',
+          NavigationDestination(
+            icon: const Icon(Icons.more_horiz_rounded),
+            label: widget.moreLabel,
+            tooltip: widget.moreTooltip,
           ),
         ],
       ),
@@ -297,21 +314,41 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
       ],
     );
 
+    final hasLeading =
+        extended ? widget.drawerHeader != null : widget.railLeading != null;
+    final estimatedMinHeight =
+        widget.destinations.length * 72.0 + (hasLeading ? 120.0 : 24.0);
+
+    final scrollableRail = LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final railHeight = math.max(constraints.maxHeight, estimatedMinHeight);
+        return SingleChildScrollView(
+          child: SizedBox(
+            height: railHeight,
+            child: rail,
+          ),
+        );
+      },
+    );
+
     // A rail is a vertical scroll target; give it the top and bottom insets.
     return widget.useSafeArea
         ? Material(
             color: bg,
-            child: SafeArea(right: false, child: rail),
+            child: SafeArea(left: false, right: false, child: scrollableRail),
           )
-        : rail;
+        : Material(
+            color: bg,
+            child: scrollableRail,
+          );
   }
 
   Widget _buildPermanentDrawer(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final tokens = context.magicTokens;
     final bg = widget.sideNavigationColor ?? colorScheme.surfaceContainerLowest;
-    final fg = widget.sideNavigationForegroundColor ??
-        colorScheme.onSurfaceVariant;
+    final fg =
+        widget.sideNavigationForegroundColor ?? colorScheme.onSurfaceVariant;
     final collapsed = widget.collapsibleSidebar && _sidebarCollapsed;
     final targetWidth = collapsed ? 76.0 : widget.sideNavigationWidth;
 
@@ -344,7 +381,9 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
                   child: IconButton(
-                    tooltip: collapsed ? 'Expand sidebar' : 'Collapse sidebar',
+                    tooltip: collapsed
+                        ? widget.expandSidebarTooltip
+                        : widget.collapseSidebarTooltip,
                     onPressed: () =>
                         setState(() => _sidebarCollapsed = !_sidebarCollapsed),
                     icon: Icon(
@@ -364,7 +403,7 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
     if (widget.useSafeArea) {
       drawer = Material(
         color: bg,
-        child: SafeArea(right: false, child: drawer),
+        child: SafeArea(left: false, right: false, child: drawer),
       );
     }
     return drawer;

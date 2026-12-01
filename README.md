@@ -69,8 +69,8 @@ class MyApp extends StatelessWidget {
 | Class | Default width | Reads as |
 |---|---|---|
 | `compact` | `< 600dp` | `context.isCompact`, `context.isMobile` |
-| `medium` | `600–1023dp` | `context.isMedium`, `context.isTablet` |
-| `expanded` | `1024–1439dp` | `context.isExpanded`, `context.isDesktop` |
+| `medium` | `600dp <= width < 1024dp` | `context.isMedium`, `context.isTablet` |
+| `expanded` | `1024dp <= width < 1440dp` | `context.isExpanded`, `context.isDesktop` |
 | `large` | `>= 1440dp` | `context.isLarge`, `context.isDesktop` |
 
 Override them with `BreakpointConfig`:
@@ -405,10 +405,10 @@ rewrite tends to trade a visible problem for a hidden one.
 
 Every component is available via `package:magic_adaptive_ui/magic_adaptive_ui.dart` (or `package:magic_adaptive_ui/mg.dart`) using either its **short `MG*` alias** or its full class name.
 
-When importing `package:magic_adaptive_ui/mg.dart`, you also get context-free shorthand getters on `num`:
-- `0.30.w` / `0.20.h` (values `<= 1` act as viewport fractions: 30% width / 20% height; values `> 1` like `120.w` scale from the design size)
-- `30.wp` / `20.hp` (explicit viewport percentages)
-- `16.sp`, `12.r`, `16.dp`, `16.padAll`, `16.gap`, `8.vGap`, `8.hGap`
+When importing `package:magic_adaptive_ui/mg.dart`, you also get context-free shorthand getters on `num` (read inside `build()`, without `const` on reading widgets):
+- `12.w` / `24.h` (always scale logical pixels from the design size; `1.w` is 1 scaled pixel, never full width)
+- `0.30.vw` / `0.20.vh` and `30.wp` / `20.hp` (viewport fractions and percentages)
+- `16.f` (or `16.sp`), `12.r`, `16.dp`, `24.p`, `24.pt + 16.px` (padding/margin: `.p`, `.pt`, `.pb`, `.pl`, `.pr`, `.px`, `.py`, `.ps`, `.pe`), `16.gap`, `8.vGap`, `8.hGap`
 
 > **Quick Usage Example (`mg.dart`)**:
 > ```dart

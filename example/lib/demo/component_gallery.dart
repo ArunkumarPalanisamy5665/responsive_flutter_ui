@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:magic_adaptive_ui/magic_adaptive_ui.dart';
 
 /// Interactive gallery showcasing every component in `magic_adaptive_ui`
@@ -19,9 +20,136 @@ class _MagicComponentGalleryState extends State<MagicComponentGallery> {
   bool _notifications = true;
   String? _role = 'architect';
   DateTime? _date = DateTime(2026, 11, 25);
-  double _knobRadius = 16;
+  double _knobRadius = 12;
   bool _knobOutlined = true;
   String _deviceFrame = 'phone';
+  double _previewWidth = 390;
+  double _textScale = 1.0;
+  bool _isRtl = false;
+  bool _isDark = false;
+  MagicPreset _preset = MagicPreset.modern;
+  String _selectedCategory = 'All';
+  String _searchQuery = '';
+  String _playgroundComponent = 'MGButton';
+  MagicButtonVariant _buttonVariant = MagicButtonVariant.primary;
+  String _interactionState = 'normal';
+  double _knobPadding = 16;
+  Color? _accentColor;
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _resetPlayground() {
+    setState(() {
+      _knobRadius = 12;
+      _knobOutlined = true;
+      _deviceFrame = 'phone';
+      _previewWidth = 390;
+      _textScale = 1.0;
+      _isRtl = false;
+      _isDark = false;
+      _preset = MagicPreset.modern;
+      _playgroundComponent = 'MGButton';
+      _buttonVariant = MagicButtonVariant.primary;
+      _interactionState = 'normal';
+      _knobPadding = 16;
+      _accentColor = null;
+    });
+  }
+
+  String _generatedCode() {
+    switch (_playgroundComponent) {
+      case 'MGButton':
+        return "MGButton(\n"
+            "  text: 'Action',\n"
+            "  variant: $_buttonVariant,\n"
+            "  borderRadius: BorderRadius.circular(${_knobRadius.round()}),\n"
+            "  isLoading: ${_interactionState == 'loading'},\n"
+            "  onPressed: ${_interactionState == 'disabled' ? 'null' : '() {}'},\n"
+            ")";
+      case 'MGCard':
+        return "MGCard(\n"
+            "  outlined: $_knobOutlined,\n"
+            "  padding: EdgeInsets.all(${_knobPadding.round()}),\n"
+            "  borderRadius: BorderRadius.circular(${_knobRadius.round()}),\n"
+            "  child: const MGText('Card content'),\n"
+            ")";
+      case 'MGTextField':
+        return "MGTextField(\n"
+            "  label: 'Email',\n"
+            "  hintText: 'alex@company.com',\n"
+            "  enabled: ${_interactionState != 'disabled'},\n"
+            "  errorText: ${_interactionState == 'error' ? "'Invalid email'" : 'null'},\n"
+            ")";
+      default:
+        return "MGOtpField(\n"
+            "  length: 6,\n"
+            "  enabled: ${_interactionState != 'disabled'},\n"
+            "  borderRadius: ${_knobRadius.round()},\n"
+            "  errorText: ${_interactionState == 'error' ? "'Invalid code'" : 'null'},\n"
+            ")";
+    }
+  }
+
+  Widget _buildPlaygroundPreview(ThemeData previewTheme) {
+    final disabled = _interactionState == 'disabled';
+    final loading = _interactionState == 'loading';
+    final hasError = _interactionState == 'error';
+    switch (_playgroundComponent) {
+      case 'MGButton':
+        return MGButton(
+          text: 'Action',
+          variant: _buttonVariant,
+          backgroundColor: _accentColor,
+          borderRadius: BorderRadius.circular(_knobRadius),
+          isLoading: loading,
+          onPressed: disabled ? null : () {},
+        );
+      case 'MGCard':
+        return MGCard(
+          outlined: _knobOutlined,
+          padding: EdgeInsets.all(_knobPadding),
+          borderRadius: BorderRadius.circular(_knobRadius),
+          accentEdgeColor: _accentColor ?? previewTheme.colorScheme.primary,
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              MGText('Preview Card', fontWeight: FontWeight.w600),
+              SizedBox(height: 4),
+              MGText('Live token, radius, and padding preview.'),
+            ],
+          ),
+        );
+      case 'MGTextField':
+        return MGTextField(
+          label: 'Email',
+          hintText: 'alex@company.com',
+          enabled: !disabled,
+          errorText: hasError ? 'Invalid email' : null,
+        );
+      default:
+        return MGOtpField(
+          length: 6,
+          enabled: !disabled,
+          borderRadius: _knobRadius,
+          errorText: hasError ? 'Invalid code' : null,
+        );
+    }
+  }
+
+  bool _matchesCategory(String category, String keywords) {
+    final catOk = _selectedCategory == 'All' || _selectedCategory == category;
+    if (!catOk) return false;
+    final q = _searchQuery.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    return keywords.toLowerCase().contains(q) ||
+        category.toLowerCase().contains(q);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,116 +161,375 @@ class _MagicComponentGalleryState extends State<MagicComponentGallery> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
+            MagicSearchBar(
+              controller: _searchController,
+              hintText: 'Search components...',
+              onChanged: (v) => setState(() => _searchQuery = v),
+            ),
+            const MagicGap(10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: <String>[
+                  'All',
+                  'Core',
+                  'Inputs',
+                  'Layout',
+                  'Feedback',
+                ]
+                    .map(
+                      (cat) => Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: MagicChip(
+                          label: cat,
+                          selected: _selectedCategory == cat,
+                          onTap: () => setState(() => _selectedCategory = cat),
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+            const MagicGap(16),
             const MagicSectionHeader(
-              title: 'Interactive Knobs & Device Preview',
+              title: 'Interactive Playground & Live Code',
             ),
             const MagicGap(10),
             AdaptiveCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  MagicSegmentedControl<String>(
-                    selected: _deviceFrame,
-                    onChanged: (v) => setState(() => _deviceFrame = v),
-                    segments: const <MagicSegment<String>>[
-                      MagicSegment<String>(value: 'phone', label: 'Phone'),
-                      MagicSegment<String>(value: 'tablet', label: 'Tablet'),
-                      MagicSegment<String>(value: 'desktop', label: 'Desktop'),
-                    ],
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <String>[
+                      'MGButton',
+                      'MGCard',
+                      'MGTextField',
+                      'MGOtpField',
+                    ]
+                        .map(
+                          (name) => MagicChip(
+                            label: name,
+                            selected: _playgroundComponent == name,
+                            onTap: () =>
+                                setState(() => _playgroundComponent = name),
+                          ),
+                        )
+                        .toList(),
                   ),
                   const MagicGap(12),
-                  MagicSlider(
-                    label: 'Card Radius Knob',
-                    value: _knobRadius,
-                    min: 4,
-                    max: 28,
-                    onChanged: (v) => setState(() => _knobRadius = v),
-                    valueFormatter: (v) => '${v.round()}dp',
-                  ),
-                  MagicSwitchTile(
-                    title: 'Outlined Surface Knob',
-                    value: _knobOutlined,
-                    onChanged: (v) => setState(() => _knobOutlined = v),
-                  ),
-                  const MagicGap(10),
-                  AdaptiveCard(
-                    outlined: _knobOutlined,
-                    borderRadius: BorderRadius.circular(_knobRadius),
-                    child: Text(
-                      'Live Preview ($_deviceFrame • radius ${_knobRadius.round()}dp)',
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const MagicGap(20),
-            const MagicSectionHeader(title: 'Buttons & Segmented Controls'),
-            const MagicGap(10),
-            AdaptiveCard(
-              child: Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: <Widget>[
-                  AdaptiveButton(
-                    variant: MagicButtonVariant.primary,
-                    onPressed: () => MagicToast.show(
-                      context,
-                      message: 'Primary action confirmed',
-                      tone: MagicTone.success,
-                    ),
-                    child: const Text('Primary'),
-                  ),
-                  AdaptiveButton(
-                    variant: MagicButtonVariant.secondary,
-                    onPressed: () {},
-                    child: const Text('Secondary'),
-                  ),
-                  AdaptiveButton(
-                    variant: MagicButtonVariant.outline,
-                    onPressed: () {},
-                    child: const Text('Outline'),
-                  ),
-                  AdaptiveButton(
-                    variant: MagicButtonVariant.destructive,
-                    onPressed: () {},
-                    child: const Text('Destructive'),
-                  ),
-                  MagicIconButton(
-                    icon: Icons.notifications_none_rounded,
-                    variant: MagicIconButtonVariant.filled,
-                    showDot: true,
-                    tooltip: 'Notifications',
-                    onPressed: () {},
-                  ),
-                  MagicIconButton(
-                    icon: Icons.favorite_border_rounded,
-                    variant: MagicIconButtonVariant.tonal,
-                    circular: true,
-                    tooltip: 'Favorite',
-                    onPressed: () {},
-                  ),
-                  MagicIconButton(
-                    icon: Icons.tune_rounded,
-                    variant: MagicIconButtonVariant.outlined,
-                    tooltip: 'Filter',
-                    onPressed: () {},
-                  ),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     child: MagicSegmentedControl<String>(
-                      selected: _segment,
-                      onChanged: (v) => setState(() => _segment = v),
+                      selected: _deviceFrame,
+                      onChanged: (v) => setState(() {
+                        _deviceFrame = v;
+                        _previewWidth = switch (v) {
+                          'phone' => 390,
+                          'tablet' => 768,
+                          _ => 1120,
+                        };
+                      }),
                       segments: const <MagicSegment<String>>[
-                        MagicSegment<String>(value: 'day', label: 'Day'),
-                        MagicSegment<String>(value: 'week', label: 'Week'),
-                        MagicSegment<String>(value: 'month', label: 'Month'),
+                        MagicSegment<String>(value: 'phone', label: 'Phone'),
+                        MagicSegment<String>(value: 'tablet', label: 'Tablet'),
+                        MagicSegment<String>(
+                            value: 'desktop', label: 'Desktop'),
+                      ],
+                    ),
+                  ),
+                  const MagicGap(12),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      SizedBox(
+                        width: 210,
+                        child: MagicDropdown<MagicPreset>(
+                          label: 'Preset',
+                          value: _preset,
+                          items: MagicPreset.values
+                              .map(
+                                (p) => MagicDropdownItem<MagicPreset>(
+                                  value: p,
+                                  label: p.name,
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) setState(() => _preset = v);
+                          },
+                        ),
+                      ),
+                      SizedBox(
+                        width: 210,
+                        child: MagicDropdown<String>(
+                          label: 'State',
+                          value: _interactionState,
+                          items: const <MagicDropdownItem<String>>[
+                            MagicDropdownItem(value: 'normal', label: 'Normal'),
+                            MagicDropdownItem(
+                              value: 'disabled',
+                              label: 'Disabled',
+                            ),
+                            MagicDropdownItem(
+                                value: 'loading', label: 'Loading'),
+                            MagicDropdownItem(value: 'error', label: 'Error'),
+                          ],
+                          onChanged: (v) {
+                            if (v != null) {
+                              setState(() => _interactionState = v);
+                            }
+                          },
+                        ),
+                      ),
+                      if (_playgroundComponent == 'MGButton')
+                        SizedBox(
+                          width: 210,
+                          child: MagicDropdown<MagicButtonVariant>(
+                            label: 'Variant',
+                            value: _buttonVariant,
+                            items: MagicButtonVariant.values
+                                .map(
+                                  (v) => MagicDropdownItem<MagicButtonVariant>(
+                                    value: v,
+                                    label: v.name,
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) {
+                              if (v != null) setState(() => _buttonVariant = v);
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
+                  const MagicGap(8),
+                  MagicSlider(
+                    label: 'Viewport Width',
+                    value: _previewWidth,
+                    min: 320,
+                    max: 1120,
+                    onChanged: (v) => setState(() => _previewWidth = v),
+                    valueFormatter: (v) => '${v.round()}dp',
+                  ),
+                  MagicSlider(
+                    label: 'Text Scale',
+                    value: _textScale,
+                    min: 1.0,
+                    max: 2.0,
+                    onChanged: (v) => setState(() => _textScale = v),
+                    valueFormatter: (v) => '${v.toStringAsFixed(1)}x',
+                  ),
+                  MagicSlider(
+                    label: 'Radius & Padding',
+                    value: _knobRadius,
+                    min: 4,
+                    max: 28,
+                    onChanged: (v) => setState(() {
+                      _knobRadius = v;
+                      _knobPadding = 8 + (v * 0.5);
+                    }),
+                    valueFormatter: (v) => '${v.round()}dp',
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      FilterChip(
+                        label: const Text('Dark Mode'),
+                        selected: _isDark,
+                        onSelected: (v) => setState(() => _isDark = v),
+                      ),
+                      FilterChip(
+                        label: const Text('RTL'),
+                        selected: _isRtl,
+                        onSelected: (v) => setState(() => _isRtl = v),
+                      ),
+                      FilterChip(
+                        label: const Text('Outlined'),
+                        selected: _knobOutlined,
+                        onSelected: (v) => setState(() => _knobOutlined = v),
+                      ),
+                      ActionChip(
+                        label: const Text('Indigo Seed'),
+                        onPressed: () => setState(
+                          () => _accentColor = const Color(0xFF4F46E5),
+                        ),
+                      ),
+                      ActionChip(
+                        label: const Text('Reset'),
+                        onPressed: _resetPlayground,
+                      ),
+                    ],
+                  ),
+                  const MagicGap(12),
+                  Builder(
+                    builder: (context) {
+                      final previewTheme = MagicThemeFactory.createTheme(
+                        preset: _preset,
+                        brightness:
+                            _isDark ? Brightness.dark : Brightness.light,
+                        seedColor: _accentColor,
+                      );
+                      final mq = MediaQuery.of(context);
+                      return SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: SizedBox(
+                          width: _previewWidth,
+                          child: MediaQuery(
+                            data: mq.copyWith(
+                              size: Size(_previewWidth, mq.size.height),
+                              textScaler: TextScaler.linear(_textScale),
+                            ),
+                            child: Directionality(
+                              textDirection: _isRtl
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                              child: Theme(
+                                data: previewTheme,
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: previewTheme.scaffoldBackgroundColor,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
+                                      color: previewTheme
+                                          .colorScheme.outlineVariant,
+                                    ),
+                                  ),
+                                  child: _buildPlaygroundPreview(previewTheme),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  const MagicGap(12),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                'Generated Code',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.labelMedium,
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: () {
+                                Clipboard.setData(
+                                  ClipboardData(text: _generatedCode()),
+                                );
+                                MagicToast.show(
+                                  context,
+                                  message: 'Code copied to clipboard',
+                                  tone: MagicTone.success,
+                                );
+                              },
+                              icon: const Icon(Icons.copy_rounded, size: 16),
+                              label: const Text('Copy Code'),
+                            ),
+                          ],
+                        ),
+                        SelectableText(
+                          _generatedCode(),
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 12,
+                          ),
+                        ),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
+            if (_matchesCategory(
+                'Core', 'buttons segmented controls')) ...<Widget>[
+              const MagicGap(20),
+              const MagicSectionHeader(title: 'Buttons & Segmented Controls'),
+              const MagicGap(10),
+              AdaptiveCard(
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    AdaptiveButton(
+                      variant: MagicButtonVariant.primary,
+                      onPressed: () => MagicToast.show(
+                        context,
+                        message: 'Primary action confirmed',
+                        tone: MagicTone.success,
+                      ),
+                      child: const Text('Primary'),
+                    ),
+                    AdaptiveButton(
+                      variant: MagicButtonVariant.secondary,
+                      onPressed: () {},
+                      child: const Text('Secondary'),
+                    ),
+                    AdaptiveButton(
+                      variant: MagicButtonVariant.outline,
+                      onPressed: () {},
+                      child: const Text('Outline'),
+                    ),
+                    AdaptiveButton(
+                      variant: MagicButtonVariant.destructive,
+                      onPressed: () {},
+                      child: const Text('Destructive'),
+                    ),
+                    MagicIconButton(
+                      icon: Icons.notifications_none_rounded,
+                      variant: MagicIconButtonVariant.filled,
+                      showDot: true,
+                      tooltip: 'Notifications',
+                      onPressed: () {},
+                    ),
+                    MagicIconButton(
+                      icon: Icons.favorite_border_rounded,
+                      variant: MagicIconButtonVariant.tonal,
+                      circular: true,
+                      tooltip: 'Favorite',
+                      onPressed: () {},
+                    ),
+                    MagicIconButton(
+                      icon: Icons.tune_rounded,
+                      variant: MagicIconButtonVariant.outlined,
+                      tooltip: 'Filter',
+                      onPressed: () {},
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: MagicSegmentedControl<String>(
+                        selected: _segment,
+                        onChanged: (v) => setState(() => _segment = v),
+                        segments: const <MagicSegment<String>>[
+                          MagicSegment<String>(value: 'day', label: 'Day'),
+                          MagicSegment<String>(value: 'week', label: 'Week'),
+                          MagicSegment<String>(value: 'month', label: 'Month'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const MagicGap(20),
             const MagicSectionHeader(title: 'Inputs, Pickers & Form Controls'),
             const MagicGap(10),

@@ -21,10 +21,13 @@ class AdaptiveText extends StatelessWidget {
     this.text, {
     super.key,
     this.style,
+    this.fontSize,
+    this.fontWeight,
+    this.color,
     this.maxLines = 1,
     this.overflow = TextOverflow.ellipsis,
     this.textAlign,
-    this.alignment = Alignment.centerLeft,
+    this.alignment = AlignmentDirectional.centerStart,
     this.minShrinkFactor = 0.85,
     this.semanticsLabel,
   }) : assert(
@@ -38,6 +41,15 @@ class AdaptiveText extends StatelessWidget {
   /// Optional text style, merged over the ambient [DefaultTextStyle].
   final TextStyle? style;
 
+  /// Optional explicit font size merged into [style].
+  final double? fontSize;
+
+  /// Optional explicit font weight merged into [style].
+  final FontWeight? fontWeight;
+
+  /// Optional explicit text color merged into [style].
+  final Color? color;
+
   /// Maximum lines before the text ellipsises.
   final int maxLines;
 
@@ -48,7 +60,7 @@ class AdaptiveText extends StatelessWidget {
   final TextAlign? textAlign;
 
   /// Alignment of the text within the available box.
-  final Alignment alignment;
+  final AlignmentGeometry alignment;
 
   /// The smallest fraction of its natural size the text may be shrunk to.
   ///
@@ -62,9 +74,18 @@ class AdaptiveText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveStyle =
+        (fontSize != null || fontWeight != null || color != null)
+            ? (style ?? const TextStyle()).copyWith(
+                fontSize: fontSize,
+                fontWeight: fontWeight,
+                color: color,
+              )
+            : style;
+
     final content = Text(
       text,
-      style: style,
+      style: effectiveStyle,
       maxLines: maxLines,
       overflow: overflow,
       textAlign: textAlign,

@@ -7,50 +7,53 @@ import 'num_extensions.dart';
 ///
 /// Uses the latest viewport metrics recorded by [MagicAdaptiveRegistry].
 ///
-/// > **Reactivity note:** Because these getters do not take a [BuildContext],
-/// > widgets that read them do not automatically register an inherited
-/// > dependency. Prefer `16.w(context)` / `context.w(16)` (or [MagicGap])
-/// > inside `build()` when your layout must react live to window resizes,
-/// > rotation, or foldable posture changes.
+/// ## Rules for correct reactive updates
+/// - **Read inside `build()`:** never cache values like `12.w` or `24.pt` in
+///   `initState()` or `static final` fields. Inside `ListView.builder`, read
+///   getters inside the item widget's `build()` (or a `Builder`), not directly
+///   in `itemBuilder` returning a `Container` or `SizedBox`.
+/// - **Do not mark parent widgets `const`:** `const` widgets skip parent-driven
+///   rebuilds when the viewport changes.
+/// - **Use `24.pt`, not `Padding.top.24.p`:** padding and margin getters are
+///   direct numeric extensions (`.p`, `.pt`, `.pb`, `.pl`, `.pr`, `.px`, `.py`,
+///   `.ps`, `.pe`) and combine with `+` (for example `24.pt + 16.px`).
+/// - **Multi-window limit:** context-free getters read the global
+///   [MagicAdaptiveRegistry.currentMetrics] snapshot for the active view. In
+///   multi-window desktop apps with independent window sizes, prefer
+///   `context.w(12)` / `12.w(context)`.
 ///
-/// - Values in `(0, 1]` on [w] and [h] act as viewport fractions
-///   (`0.30.w` = 30% of viewport width, `0.20.h` = 20% of viewport height).
-///   Note that `MagicNumExtensions.w(context)` always scales pixels; use [vw] /
-///   [vh] or [wp] / [hp] if you want unambiguous fraction/percentage intent.
-/// - Values `> 1` on [w] and [h] scale from the design size
-///   (`120.w`, `48.h`).
-/// - Use [wp] and [hp] for explicit percentages (`30.wp`, `20.hp`).
-/// - Use [sp] for scaled typography (`16.sp`), [r] for corner radius (`12.r`),
-///   and [dp] for density-independent spacing (`16.dp`).
+/// ## Sizing semantics
+/// - [w] and [h] always scale logical pixels (`1.w` is 1 scaled pixel, never
+///   full width).
+/// - [vw] / [vh] are viewport fractions (`0.5.vw` = 50% of viewport width).
+/// - [wp] / [hp] are viewport percentages (`50.wp` = 50% of viewport width).
+/// - [f] (and [sp]) scales font size; [r] scales corner radius; [dp] scales
+///   density-independent spacing.
 extension MGNumExtensions on num {
   double get _vw {
+    MagicAdaptiveRegistry.markContextFreeRead();
     final engine = MagicAdaptiveRegistry.scaleEngine;
     return MagicAdaptiveRegistry.currentMetrics?.width ??
         engine.designSize.width;
   }
 
   double get _vh {
+    MagicAdaptiveRegistry.markContextFreeRead();
     final engine = MagicAdaptiveRegistry.scaleEngine;
     return MagicAdaptiveRegistry.currentMetrics?.height ??
         engine.designSize.height;
   }
 
-  /// Responsive width: fraction of viewport width for `(0, 1]`, otherwise
-  /// scaled horizontal pixels.
+  /// Scaled horizontal logical pixels (`1.w` is 1 scaled pixel).
   double get w {
-    final v = toDouble();
-    if (v > 0 && v <= 1.0) return _vw * v;
     final engine = MagicAdaptiveRegistry.scaleEngine;
-    return engine.scale(base: v, factor: engine.widthFactor(_vw));
+    return engine.scale(base: toDouble(), factor: engine.widthFactor(_vw));
   }
 
-  /// Responsive height: fraction of viewport height for `(0, 1]`, otherwise
-  /// scaled vertical pixels.
+  /// Scaled vertical logical pixels (`1.h` is 1 scaled pixel).
   double get h {
-    final v = toDouble();
-    if (v > 0 && v <= 1.0) return _vh * v;
     final engine = MagicAdaptiveRegistry.scaleEngine;
-    return engine.scale(base: v, factor: engine.heightFactor(_vh));
+    return engine.scale(base: toDouble(), factor: engine.heightFactor(_vh));
   }
 
   /// Scaled density-independent dimension (width-biased).
@@ -62,11 +65,17 @@ extension MGNumExtensions on num {
   /// Scaled corner radius.
   double get r => dp;
 
-  /// Geometrically scaled font size (accessibility `TextScaler` is applied by Flutter).
-  double get sp {
+  /// Responsive icon size (`24.i`).
+  double get i => dp;
+
+  /// Scaled font size (accessibility `TextScaler` is applied by Flutter).
+  double get f {
     final engine = MagicAdaptiveRegistry.scaleEngine;
     return engine.scaleFont(baseSize: toDouble(), viewportWidth: _vw);
   }
+
+  /// Alias for [f].
+  double get sp => f;
 
   /// Fraction (`0.0`–`1.0`) of the viewport width.
   double get vw => _vw * toDouble();
@@ -80,27 +89,64 @@ extension MGNumExtensions on num {
   /// Percentage (`0`–`100`) of the viewport height.
   double get hp => _vh * (toDouble() / 100.0);
 
+  /// Uniform scaled padding/margin on all sides (`24.p`).
+  EdgeInsets get p => EdgeInsets.all(dp);
+
+  /// Scaled top padding/margin (`24.pt`).
+  EdgeInsets get pt => EdgeInsets.only(top: h);
+
+  /// Scaled bottom padding/margin (`24.pb`).
+  EdgeInsets get pb => EdgeInsets.only(bottom: h);
+
+  /// Scaled left padding/margin (`16.pl`).
+  EdgeInsets get pl => EdgeInsets.only(left: w);
+
+  /// Scaled right padding/margin (`16.pr`).
+  EdgeInsets get pr => EdgeInsets.only(right: w);
+
+  /// Scaled horizontal padding/margin (`16.px`).
+  EdgeInsets get px => EdgeInsets.symmetric(horizontal: w);
+
+  /// Scaled vertical padding/margin (`16.py`).
+  EdgeInsets get py => EdgeInsets.symmetric(vertical: h);
+
+  /// Scaled directional start padding/margin (`16.ps`).
+  EdgeInsetsGeometry get ps => EdgeInsetsDirectional.only(start: w);
+
+  /// Scaled directional end padding/margin (`16.pe`).
+  EdgeInsetsGeometry get pe => EdgeInsetsDirectional.only(end: w);
+
   /// Uniform scaled padding on all sides.
-  EdgeInsets get padAll => EdgeInsets.all(dp);
+  EdgeInsets get padAll => p;
 
   /// Horizontal-only scaled padding.
-  EdgeInsets get padH => EdgeInsets.symmetric(horizontal: dp);
+  EdgeInsets get padH => px;
 
   /// Vertical-only scaled padding.
-  EdgeInsets get padV => EdgeInsets.symmetric(vertical: dp);
+  EdgeInsets get padV => py;
 
   /// Alias for [padH] matching `MagicNumExtensions.padHorizontal`.
-  EdgeInsets get padHorizontal => padH;
+  EdgeInsets get padHorizontal => px;
 
   /// Alias for [padV] matching `MagicNumExtensions.padVertical`.
-  EdgeInsets get padVertical => padV;
+  EdgeInsets get padVertical => py;
+
+  /// A scaled square spacer widget (`12.g`, alias for `12.gap`).
+  Widget get g => MagicGap(toDouble());
 
   /// A scaled square spacer widget (`16.gap`).
-  Widget get gap => MagicGap(toDouble());
+  Widget get gap => g;
 
   /// A scaled horizontal spacer widget (`12.hGap`).
   Widget get hGap => MagicGap.horizontal(toDouble());
 
   /// A scaled vertical spacer widget (`24.vGap`).
   Widget get vGap => MagicGap.vertical(toDouble());
+}
+
+/// Allows combining directional and non-directional `EdgeInsetsGeometry`
+/// values with `+` (for example `24.pt + 16.ps`).
+extension MGEdgeInsetsGeometryAdd on EdgeInsetsGeometry {
+  /// Combines two [EdgeInsetsGeometry] values.
+  EdgeInsetsGeometry operator +(EdgeInsetsGeometry other) => add(other);
 }

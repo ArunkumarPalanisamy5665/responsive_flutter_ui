@@ -545,7 +545,8 @@ class MagicThemeFactory {
                   colorScheme.primary;
             }
             if (states.contains(WidgetState.hovered)) {
-              return Color.lerp(colorScheme.primary, colorScheme.surface, 0.08) ??
+              return Color.lerp(
+                      colorScheme.primary, colorScheme.surface, 0.08) ??
                   colorScheme.primary;
             }
             return colorScheme.primary;
@@ -687,7 +688,8 @@ class MagicThemeFactory {
       ),
       checkboxTheme: CheckboxThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular((tokens.radiusSmall * 0.6).clamp(3, 6)),
+          borderRadius:
+              BorderRadius.circular((tokens.radiusSmall * 0.6).clamp(3, 6)),
         ),
         side: BorderSide(
           color: colorScheme.outline,

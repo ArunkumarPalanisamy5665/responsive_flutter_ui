@@ -40,8 +40,7 @@ class _TabletTrendPainter extends CustomPainter {
         final p0x = i * step;
         final p0y = size.height - (data[i].kw / maxKw) * size.height * 0.9;
         final p1x = (i + 1) * step;
-        final p1y =
-            size.height - (data[i + 1].kw / maxKw) * size.height * 0.9;
+        final p1y = size.height - (data[i + 1].kw / maxKw) * size.height * 0.9;
         final cp1 = Offset((p0x + p1x) / 2, p0y);
         final cp2 = Offset((p0x + p1x) / 2, p1y);
         p.cubicTo(cp1.dx, cp1.dy, cp2.dx, cp2.dy, p1x, p1y);
@@ -66,8 +65,7 @@ class _TabletTrendPainter extends CustomPainter {
         final p0x = i * step;
         final p0y = size.height - (data[i].kw / maxKw) * size.height * 0.9;
         final p1x = (i + 1) * step;
-        final p1y =
-            size.height - (data[i + 1].kw / maxKw) * size.height * 0.9;
+        final p1y = size.height - (data[i + 1].kw / maxKw) * size.height * 0.9;
         stroke.cubicTo(
           (p0x + p1x) / 2,
           p0y,
@@ -340,7 +338,8 @@ class _TabletDeviceCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
-              value: active ? (device.pctOfTotal / 100.0).clamp(0.04, 1.0) : 0.0,
+              value:
+                  active ? (device.pctOfTotal / 100.0).clamp(0.04, 1.0) : 0.0,
               minHeight: 5,
               backgroundColor: scheme.surfaceContainerHighest,
               valueColor: AlwaysStoppedAnimation<Color>(

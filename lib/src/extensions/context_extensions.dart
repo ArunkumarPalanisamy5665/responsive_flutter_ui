@@ -65,10 +65,10 @@ extension MagicContextExtensions on BuildContext {
   /// True if viewport width is classified as compact (< 600dp by default).
   bool get isCompact => breakpoint == BreakpointClass.compact;
 
-  /// True if viewport width is classified as medium (600-1023dp by default).
+  /// True if viewport width is classified as medium (`600 <= width < 1024dp` by default).
   bool get isMedium => breakpoint == BreakpointClass.medium;
 
-  /// True if viewport width is classified as expanded (1024-1439dp by default).
+  /// True if viewport width is classified as expanded (`1024 <= width < 1440dp` by default).
   bool get isExpanded => breakpoint == BreakpointClass.expanded;
 
   /// True if viewport width is classified as large (>= 1440dp by default).

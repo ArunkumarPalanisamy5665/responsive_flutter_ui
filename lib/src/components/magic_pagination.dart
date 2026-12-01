@@ -10,11 +10,19 @@ class MagicPagination extends StatelessWidget {
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
+    this.previousTooltip = 'Previous page',
+    this.nextTooltip = 'Next page',
   }) : assert(totalPages >= 1, 'totalPages must be at least 1.');
 
   final int currentPage;
   final int totalPages;
   final ValueChanged<int> onPageChanged;
+
+  /// Tooltip for the previous-page button.
+  final String previousTooltip;
+
+  /// Tooltip for the next-page button.
+  final String nextTooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +37,7 @@ class MagicPagination extends StatelessWidget {
           icon: Icons.chevron_left_rounded,
           variant: MagicIconButtonVariant.outlined,
           size: MagicIconButtonSize.sm,
-          tooltip: 'Previous page',
+          tooltip: previousTooltip,
           onPressed:
               currentPage > 1 ? () => onPageChanged(currentPage - 1) : null,
         ),
@@ -103,7 +111,7 @@ class MagicPagination extends StatelessWidget {
           icon: Icons.chevron_right_rounded,
           variant: MagicIconButtonVariant.outlined,
           size: MagicIconButtonSize.sm,
-          tooltip: 'Next page',
+          tooltip: nextTooltip,
           onPressed: currentPage < totalPages
               ? () => onPageChanged(currentPage + 1)
               : null,

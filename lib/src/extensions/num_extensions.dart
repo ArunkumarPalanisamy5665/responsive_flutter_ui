@@ -45,12 +45,20 @@ extension MagicNumExtensions on num {
   double r(BuildContext context, {double? min, double? max}) =>
       context.r(toDouble(), min: min, max: max);
 
+  /// Scales this value as an icon size.
+  double i(BuildContext context, {double? min, double? max}) =>
+      dp(context, min: min, max: max);
+
   /// Scales this value as a font size.
   ///
   /// Excludes the user's accessibility text scale, which Flutter applies when
   /// the text is laid out. Assign it to `fontSize` directly.
-  double sp(BuildContext context, {double? min, double? max}) =>
+  double f(BuildContext context, {double? min, double? max}) =>
       context.sp(toDouble(), min: min, max: max);
+
+  /// Alias for [f].
+  double sp(BuildContext context, {double? min, double? max}) =>
+      f(context, min: min, max: max);
 
   /// Treats this value as a fraction of the viewport width (`0.5` = half).
   double vw(BuildContext context) => context.vw(toDouble());
@@ -64,8 +72,39 @@ extension MagicNumExtensions on num {
   /// Treats this value as a percentage (`0`–`100`) of the viewport height.
   double hp(BuildContext context) => context.hp(toDouble());
 
+  /// Uniform scaled padding/margin on all sides (`24.p(context)`).
+  EdgeInsets p(BuildContext context) => EdgeInsets.all(dp(context));
+
+  /// Scaled top padding/margin (`24.pt(context)`).
+  EdgeInsets pt(BuildContext context) => EdgeInsets.only(top: h(context));
+
+  /// Scaled bottom padding/margin (`24.pb(context)`).
+  EdgeInsets pb(BuildContext context) => EdgeInsets.only(bottom: h(context));
+
+  /// Scaled left padding/margin (`16.pl(context)`).
+  EdgeInsets pl(BuildContext context) => EdgeInsets.only(left: w(context));
+
+  /// Scaled right padding/margin (`16.pr(context)`).
+  EdgeInsets pr(BuildContext context) => EdgeInsets.only(right: w(context));
+
+  /// Scaled horizontal padding/margin (`16.px(context)`).
+  EdgeInsets px(BuildContext context) =>
+      EdgeInsets.symmetric(horizontal: w(context));
+
+  /// Scaled vertical padding/margin (`16.py(context)`).
+  EdgeInsets py(BuildContext context) =>
+      EdgeInsets.symmetric(vertical: h(context));
+
+  /// Scaled directional start padding/margin (`16.ps(context)`).
+  EdgeInsetsGeometry ps(BuildContext context) =>
+      EdgeInsetsDirectional.only(start: w(context));
+
+  /// Scaled directional end padding/margin (`16.pe(context)`).
+  EdgeInsetsGeometry pe(BuildContext context) =>
+      EdgeInsetsDirectional.only(end: w(context));
+
   /// Uniform scaled padding on all sides.
-  EdgeInsets padAll(BuildContext context) => context.padAll(toDouble());
+  EdgeInsets padAll(BuildContext context) => p(context);
 
   /// Horizontal-only scaled padding.
   EdgeInsets padHorizontal(BuildContext context) =>
@@ -74,6 +113,9 @@ extension MagicNumExtensions on num {
   /// Vertical-only scaled padding.
   EdgeInsets padVertical(BuildContext context) =>
       EdgeInsets.symmetric(vertical: context.h(toDouble()));
+
+  /// A scaled square spacer, usable in both [Row] and [Column] (`12.g(context)`).
+  Widget g(BuildContext context) => MagicGap(toDouble());
 
   /// A scaled square spacer, usable in both [Row] and [Column].
   ///

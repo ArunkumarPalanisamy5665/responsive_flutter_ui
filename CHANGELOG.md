@@ -4,6 +4,31 @@
 
 Not published. These changes are in the working tree for review.
 
+- Redesigned `MagicOtpField` around a single `TextField` with responsive visual
+  digit boxes, fixing multi-digit paste truncation, narrow-width overflows,
+  backspace on empty boxes, and dynamic `length` updates. Added optional
+  `controller` and `focusNode` parameters, `AutofillHints.oneTimeCode`,
+  LTR digit ordering in RTL contexts, and `onCompleted` deduplication.
+- Preserved child `State` in `AdaptiveCard` (without `onTap`) across desktop
+  breakpoint resizes by keeping `MouseRegion` in the widget tree.
+- Updated `BreakpointConfig` to use exclusive upper bounds (`600.0`, `1024.0`,
+  `1440.0` with `<`) and aligned `AdaptiveMasterDetail` to `compactMax`.
+- Made `AdaptiveScaffold`'s `NavigationRail` scrollable when vertical height is
+  constrained (such as `800x360` with 8+ destinations).
+- Fixed `AdaptiveButton(expand: true)` throwing unbounded-width errors inside
+  `Row` by checking `constraints.hasBoundedWidth`.
+- Added `didUpdateWidget` handling in `MagicCarousel` for `items` shrinking
+  and runtime `viewportFraction` changes.
+- Fixed long column label overflow at `320dp` in `MagicDataTable` and added
+  optional `lazyMobile` mode (`ListView.separated`) for large datasets.
+- Updated `mg.dart` sizing extensions so `.w`/`.h` always scale pixels (use
+  `.vw`/`.vh` or `.wp`/`.hp` for screen share), added `.f` and padding/margin
+  shortcuts (`.p`, `.pt`, `.pb`, `.pl`, `.pr`, `.px`, `.py`, `.ps`, `.pe` with
+  `+` combining), and enabled live resize/rotation updates for context-free
+  getters without losing `State`.
+- Exported `MagicTrendChart` (`MGTrendChart`) and `MagicDeviceTile`
+  (`MGDeviceTile`) from `magic_adaptive_ui.dart` and `mg.dart`.
+
 ### Complete UI Component Library & Design System Upgrade
 
 - Added 18 new modern components: `MagicIconButton`, `MagicSegmentedControl`,

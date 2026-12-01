@@ -76,9 +76,9 @@ class _MagicTreeViewState extends State<MagicTreeView> {
             widget.onNodeTap?.call(node);
           },
           child: Padding(
-            padding: EdgeInsets.only(
-              left: depth * widget.indent + 8,
-              right: 8,
+            padding: EdgeInsetsDirectional.only(
+              start: depth * widget.indent + 8,
+              end: 8,
               top: 7,
               bottom: 7,
             ),

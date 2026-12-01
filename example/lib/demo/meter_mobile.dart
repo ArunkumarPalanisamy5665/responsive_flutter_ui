@@ -78,8 +78,7 @@ class _GaugePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GaugePainter old) =>
-      old.value != value || old.max != max;
+  bool shouldRepaint(_GaugePainter old) => old.value != value || old.max != max;
 }
 
 // ─── Gauge hero card ──────────────────────────────────────────────────────────
@@ -352,9 +351,8 @@ class _DeviceListCard extends StatelessWidget {
                         child: Text(
                           device.statusLabel!,
                           style: TextStyle(
-                            color: device.isOn
-                                ? _kBlue
-                                : scheme.onSurfaceVariant,
+                            color:
+                                device.isOn ? _kBlue : scheme.onSurfaceVariant,
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                           ),
@@ -370,8 +368,7 @@ class _DeviceListCard extends StatelessWidget {
             onChanged: onToggle,
             activeTrackColor: _kAmber,
             activeThumbColor: Colors.white,
-            inactiveTrackColor:
-                scheme.outlineVariant.withValues(alpha: 0.45),
+            inactiveTrackColor: scheme.outlineVariant.withValues(alpha: 0.45),
             inactiveThumbColor: Colors.white,
             trackOutlineColor:
                 const WidgetStatePropertyAll<Color>(Colors.transparent),
@@ -410,9 +407,8 @@ class _MeterMobileHomeState extends State<MeterMobileHome>
     super.build(context);
     final scheme = Theme.of(context).colorScheme;
 
-    final previewDevices = kMockDevices
-        .where((d) => d.id == 'ev' || d.id == 'dryer')
-        .toList();
+    final previewDevices =
+        kMockDevices.where((d) => d.id == 'ev' || d.id == 'dryer').toList();
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),

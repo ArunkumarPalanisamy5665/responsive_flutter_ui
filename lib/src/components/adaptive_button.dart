@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import '../extensions/context_extensions.dart';
 
 /// Visual variant for [AdaptiveButton], inspired by Shadcn UI and Forui.
@@ -10,7 +11,8 @@ class AdaptiveButton extends StatefulWidget {
   const AdaptiveButton({
     super.key,
     required this.onPressed,
-    required this.child,
+    this.child,
+    this.text,
     this.icon,
     this.isPrimary = true,
     this.variant,
@@ -20,10 +22,18 @@ class AdaptiveButton extends StatefulWidget {
     this.expand = false,
     this.pill = false,
     this.borderRadius,
-  });
+  }) : assert(
+          child != null || text != null,
+          'Provide either child or text to AdaptiveButton.',
+        );
 
   final VoidCallback? onPressed;
-  final Widget child;
+
+  /// Button content widget. Optional when [text] is provided.
+  final Widget? child;
+
+  /// Optional shorthand label used when [child] is omitted.
+  final String? text;
   final Widget? icon;
   final bool isPrimary;
 
@@ -37,7 +47,12 @@ class AdaptiveButton extends StatefulWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
 
-  /// When true, stretches the button to fill available horizontal width.
+  /// When true, stretches the button to fill available horizontal width when
+  /// given bounded width constraints.
+  ///
+  /// Inside unbounded-width parents (such as a [Row] without [Expanded], or
+  /// [IntrinsicWidth]), the button safely falls back to its intrinsic width
+  /// instead of throwing an unbounded-width error.
   final bool expand;
 
   /// When true, uses a full pill ([StadiumBorder]) shape.
@@ -106,7 +121,9 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
           MagicButtonVariant.primary => scheme.onPrimary,
           MagicButtonVariant.destructive => scheme.onError,
           MagicButtonVariant.secondary => scheme.onSecondaryContainer,
-          MagicButtonVariant.outline || MagicButtonVariant.ghost => scheme.primary,
+          MagicButtonVariant.outline ||
+          MagicButtonVariant.ghost =>
+            scheme.primary,
         };
 
     final Widget? leadingIcon = widget.isLoading
@@ -119,10 +136,14 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
           )
         : widget.icon;
 
+    final bool isDisabled = widget.onPressed == null;
     final Color baseColor = widget.backgroundColor ??
         switch (variant) {
           MagicButtonVariant.primary => scheme.primary,
-          MagicButtonVariant.destructive => scheme.error,
+          MagicButtonVariant.destructive => isDark
+              ? (Color.lerp(scheme.error, const Color(0xFFB91C1C), 0.55) ??
+                  const Color(0xFFDC2626))
+              : scheme.error,
           MagicButtonVariant.secondary => scheme.secondaryContainer,
           MagicButtonVariant.outline => scheme.surfaceContainerLowest,
           MagicButtonVariant.ghost => Colors.transparent,
@@ -131,29 +152,33 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
     final Color fgColor = widget.foregroundColor ??
         switch (variant) {
           MagicButtonVariant.primary => scheme.onPrimary,
-          MagicButtonVariant.destructive => scheme.onError,
+          MagicButtonVariant.destructive =>
+            isDark ? Colors.white : scheme.onError,
           MagicButtonVariant.secondary => scheme.onSecondaryContainer,
           MagicButtonVariant.outline ||
           MagicButtonVariant.ghost =>
             scheme.onSurface,
         };
 
-    final Color effectiveBg = !enabled
+    final Color effectiveBg = isDisabled
         ? (variant == MagicButtonVariant.ghost
             ? Colors.transparent
             : scheme.onSurface.withValues(alpha: 0.08))
-        : (_hovered
-            ? switch (variant) {
-                MagicButtonVariant.primary ||
-                MagicButtonVariant.destructive =>
-                  Color.lerp(baseColor, Colors.white, isDark ? 0.10 : 0.08) ??
-                      baseColor,
-                MagicButtonVariant.secondary =>
-                  Color.lerp(baseColor, scheme.primary, 0.08) ?? baseColor,
-                MagicButtonVariant.outline => scheme.surfaceContainerLow,
-                MagicButtonVariant.ghost => scheme.surfaceContainerHigh,
-              }
-            : baseColor);
+        : (widget.isLoading
+            ? baseColor.withValues(alpha: 0.82)
+            : (_hovered
+                ? switch (variant) {
+                    MagicButtonVariant.primary ||
+                    MagicButtonVariant.destructive =>
+                      Color.lerp(
+                              baseColor, Colors.white, isDark ? 0.10 : 0.08) ??
+                          baseColor,
+                    MagicButtonVariant.secondary =>
+                      Color.lerp(baseColor, scheme.primary, 0.08) ?? baseColor,
+                    MagicButtonVariant.outline => scheme.surfaceContainerLow,
+                    MagicButtonVariant.ghost => scheme.surfaceContainerHigh,
+                  }
+                : baseColor));
 
     final bool hasSheen = enabled &&
         (variant == MagicButtonVariant.primary ||
@@ -211,18 +236,20 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
                 : null));
 
     final labelStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
-          color: enabled ? fgColor : scheme.onSurface.withValues(alpha: 0.38),
+          color:
+              !isDisabled ? fgColor : scheme.onSurface.withValues(alpha: 0.38),
           fontWeight: FontWeight.w600,
           letterSpacing: 0.05,
         );
 
+    final Widget labelChild = widget.child ?? Text(widget.text!);
     final Widget innerButton;
     switch (variant) {
       case MagicButtonVariant.primary:
       case MagicButtonVariant.destructive:
       case MagicButtonVariant.secondary:
         final style = FilledButton.styleFrom(
-          minimumSize: Size(widget.expand ? double.infinity : 64, minHeight),
+          minimumSize: Size(64, minHeight),
           padding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
             vertical: 8,
@@ -231,7 +258,9 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
           backgroundColor: Colors.transparent,
           disabledBackgroundColor: Colors.transparent,
           foregroundColor: fgColor,
-          disabledForegroundColor: scheme.onSurface.withValues(alpha: 0.38),
+          disabledForegroundColor: widget.isLoading && !isDisabled
+              ? fgColor
+              : scheme.onSurface.withValues(alpha: 0.38),
           shadowColor: Colors.transparent,
           elevation: 0,
           textStyle: labelStyle,
@@ -241,16 +270,16 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
                 onPressed: effectiveOnPressed,
                 style: style,
                 icon: leadingIcon,
-                label: widget.child,
+                label: labelChild,
               )
             : FilledButton(
                 onPressed: effectiveOnPressed,
                 style: style,
-                child: widget.child,
+                child: labelChild,
               );
       case MagicButtonVariant.outline:
         final outStyle = OutlinedButton.styleFrom(
-          minimumSize: Size(widget.expand ? double.infinity : 64, minHeight),
+          minimumSize: Size(64, minHeight),
           padding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
             vertical: 8,
@@ -266,16 +295,16 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
                 onPressed: effectiveOnPressed,
                 style: outStyle,
                 icon: leadingIcon,
-                label: widget.child,
+                label: labelChild,
               )
             : OutlinedButton(
                 onPressed: effectiveOnPressed,
                 style: outStyle,
-                child: widget.child,
+                child: labelChild,
               );
       case MagicButtonVariant.ghost:
         final ghostStyle = TextButton.styleFrom(
-          minimumSize: Size(widget.expand ? double.infinity : 64, minHeight),
+          minimumSize: Size(64, minHeight),
           padding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
             vertical: 8,
@@ -290,12 +319,12 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
                 onPressed: effectiveOnPressed,
                 style: ghostStyle,
                 icon: leadingIcon,
-                label: widget.child,
+                label: labelChild,
               )
             : TextButton(
                 onPressed: effectiveOnPressed,
                 style: ghostStyle,
-                child: widget.child,
+                child: labelChild,
               );
     }
 
@@ -322,20 +351,45 @@ class _AdaptiveButtonState extends State<AdaptiveButton> {
       ),
     );
 
-    if (!enabled || disableMotion) {
-      return buttonSurface;
-    }
+    final Widget result = (!enabled || disableMotion)
+        ? buttonSurface
+        : Listener(
+            onPointerDown: (_) => _setPressed(true),
+            onPointerUp: (_) => _setPressed(false),
+            onPointerCancel: (_) => _setPressed(false),
+            child: AnimatedScale(
+              scale: _pressed ? 0.975 : 1.0,
+              duration: tokens.fastDuration,
+              curve: tokens.defaultCurve,
+              child: buttonSurface,
+            ),
+          );
 
-    return Listener(
-      onPointerDown: (_) => _setPressed(true),
-      onPointerUp: (_) => _setPressed(false),
-      onPointerCancel: (_) => _setPressed(false),
-      child: AnimatedScale(
-        scale: _pressed ? 0.975 : 1.0,
-        duration: tokens.fastDuration,
-        curve: tokens.defaultCurve,
-        child: buttonSurface,
-      ),
-    );
+    if (!widget.expand) return result;
+    return _ExpandIfBounded(child: result);
+  }
+}
+
+class _ExpandIfBounded extends SingleChildRenderObjectWidget {
+  const _ExpandIfBounded({required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderExpandIfBounded();
+}
+
+class _RenderExpandIfBounded extends RenderProxyBox {
+  @override
+  void performLayout() {
+    final childConstraints = constraints.hasBoundedWidth
+        ? BoxConstraints(
+            minWidth: constraints.maxWidth,
+            maxWidth: constraints.maxWidth,
+            minHeight: constraints.minHeight,
+            maxHeight: constraints.maxHeight,
+          )
+        : constraints;
+    child!.layout(childConstraints, parentUsesSize: true);
+    size = child!.size;
   }
 }

@@ -18,7 +18,7 @@ class ResponsiveVisibility extends StatelessWidget {
   /// Whether [child] is visible on mobile viewports (< 600dp).
   final bool visibleOnMobile;
 
-  /// Whether [child] is visible on tablet viewports (600-1023dp).
+  /// Whether [child] is visible on tablet viewports (`600 <= width < 1024dp`).
   final bool visibleOnTablet;
 
   /// Whether [child] is visible on desktop viewports (>= 1024dp).

@@ -111,7 +111,7 @@ extension MagicWidgetExtensions on Widget {
   Widget hideOnMobile(BuildContext context) =>
       context.isMobile ? const SizedBox.shrink() : this;
 
-  /// Hides this widget when running on a medium tablet screen (600–1023dp).
+  /// Hides this widget when running on a medium tablet screen (`600 <= width < 1024dp`).
   Widget hideOnTablet(BuildContext context) =>
       context.isTablet ? const SizedBox.shrink() : this;
 

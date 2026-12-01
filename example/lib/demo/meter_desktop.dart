@@ -129,98 +129,98 @@ class _DesktopSidebar extends StatelessWidget {
                         ),
                       ),
               ),
-          // Nav items
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              itemCount: _kNavItems.length,
-              itemBuilder: (context, i) {
-                final item = _kNavItems[i];
-                final isSelected = i == selectedIndex;
+              // Nav items
+              Expanded(
+                child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  itemCount: _kNavItems.length,
+                  itemBuilder: (context, i) {
+                    final item = _kNavItems[i];
+                    final isSelected = i == selectedIndex;
 
-                return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? _kAmber.withAlpha(30)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(10),
-                        onTap: () => onSelect(i),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: collapsed ? 16 : 12,
-                            vertical: 10,
-                          ),
-                          child: Row(
-                            children: <Widget>[
-                              Icon(
-                                item.icon,
-                                color: isSelected
-                                    ? _kAmber
-                                    : Colors.white54,
-                                size: 20,
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? _kAmber.withAlpha(30)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Material(
+                          color: Colors.transparent,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () => onSelect(i),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: collapsed ? 16 : 12,
+                                vertical: 10,
                               ),
-                              if (!collapsed) ...<Widget>[
-                                const SizedBox(width: 12),
-                                Text(
-                                  item.label,
-                                  style: TextStyle(
-                                    color: isSelected
-                                        ? _kAmber
-                                        : Colors.white70,
-                                    fontWeight: isSelected
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                    fontSize: 14,
+                              child: Row(
+                                children: <Widget>[
+                                  Icon(
+                                    item.icon,
+                                    color:
+                                        isSelected ? _kAmber : Colors.white54,
+                                    size: 20,
                                   ),
-                                ),
-                              ],
-                            ],
+                                  if (!collapsed) ...<Widget>[
+                                    const SizedBox(width: 12),
+                                    Text(
+                                      item.label,
+                                      style: TextStyle(
+                                        color: isSelected
+                                            ? _kAmber
+                                            : Colors.white70,
+                                        fontWeight: isSelected
+                                            ? FontWeight.w700
+                                            : FontWeight.w500,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-          // Bottom user chip
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              mainAxisAlignment: collapsed
-                  ? MainAxisAlignment.center
-                  : MainAxisAlignment.start,
-              children: <Widget>[
-                const MagicAvatar(name: 'Martin G', size: MagicAvatarSize.sm),
-                if (!collapsed) ...<Widget>[
-                  const SizedBox(width: 10),
-                  const Expanded(
-                    child: Text(
-                      'Martin G.',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13,
+                    );
+                  },
+                ),
+              ),
+              // Bottom user chip
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  mainAxisAlignment: collapsed
+                      ? MainAxisAlignment.center
+                      : MainAxisAlignment.start,
+                  children: <Widget>[
+                    const MagicAvatar(
+                        name: 'Martin G', size: MagicAvatarSize.sm),
+                    if (!collapsed) ...<Widget>[
+                      const SizedBox(width: 10),
+                      const Expanded(
+                        child: Text(
+                          'Martin G.',
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 13,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ],
-      );
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          );
         },
       ),
     );
@@ -1022,8 +1022,7 @@ class _DesktopAnalyticsState extends State<_DesktopAnalytics>
                   MagicTableColumn<MeterReading>(
                     label: 'Consumption',
                     numeric: true,
-                    cellBuilder: (r) =>
-                        Text('${r.kw.toStringAsFixed(1)} kW'),
+                    cellBuilder: (r) => Text('${r.kw.toStringAsFixed(1)} kW'),
                   ),
                   MagicTableColumn<MeterReading>(
                     label: 'Est. Solar Offset',
@@ -1088,8 +1087,8 @@ class _DesktopDevicesState extends State<_DesktopDevices>
         ),
         Text(
           'Real-time circuit loads and remote power controls',
-          style:
-              theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         SmartGrid(
@@ -1124,9 +1123,8 @@ class _DesktopDevicesState extends State<_DesktopDevices>
                         inactiveTrackColor:
                             scheme.outlineVariant.withValues(alpha: 0.45),
                         inactiveThumbColor: Colors.white,
-                        trackOutlineColor:
-                            const WidgetStatePropertyAll<Color>(
-                                Colors.transparent),
+                        trackOutlineColor: const WidgetStatePropertyAll<Color>(
+                            Colors.transparent),
                         onChanged: (v) => setState(() => _states[d.id] = v),
                       ),
                     ],
@@ -1199,8 +1197,8 @@ class _DesktopAutomationState extends State<_DesktopAutomation>
         ),
         Text(
           'Automated schedules to cut peak-hour tariffs',
-          style:
-              theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         MagicSwitchTile(
@@ -1246,7 +1244,12 @@ class _DesktopBills extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     const bills = <({String cycle, String kwh, String amount, String status})>[
-      (cycle: 'Jun 2026 (Current)', kwh: '342.4 kWh', amount: '\$108.40', status: 'In Progress'),
+      (
+        cycle: 'Jun 2026 (Current)',
+        kwh: '342.4 kWh',
+        amount: '\$108.40',
+        status: 'In Progress'
+      ),
       (cycle: 'May 2026', kwh: '618.0 kWh', amount: '\$184.20', status: 'Paid'),
       (cycle: 'Apr 2026', kwh: '590.5 kWh', amount: '\$176.90', status: 'Paid'),
       (cycle: 'Mar 2026', kwh: '645.2 kWh', amount: '\$192.10', status: 'Paid'),
@@ -1264,8 +1267,8 @@ class _DesktopBills extends StatelessWidget {
         ),
         Text(
           'Time-of-Use plan • \$0.28/kWh off-peak • \$0.42/kWh peak',
-          style:
-              theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         Row(
@@ -1378,8 +1381,8 @@ class _DesktopReports extends StatelessWidget {
         ),
         Text(
           'Downloadable audits and tariff summaries',
-          style:
-              theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         ...reports.map(
@@ -1396,7 +1399,8 @@ class _DesktopReports extends StatelessWidget {
                       color: _kAmber.withAlpha(24),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.description_outlined, color: _kAmber),
+                    child:
+                        const Icon(Icons.description_outlined, color: _kAmber),
                   ),
                   const SizedBox(width: 14),
                   Expanded(

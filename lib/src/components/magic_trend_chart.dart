@@ -126,7 +126,8 @@ class _MagicTrendChartState extends State<MagicTrendChart> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               return MouseRegion(
-                onHover: (e) => _updateHover(e.localPosition, constraints.maxWidth),
+                onHover: (e) =>
+                    _updateHover(e.localPosition, constraints.maxWidth),
                 onExit: (_) => setState(() => _hoverIndex = null),
                 child: GestureDetector(
                   onTapDown: (d) =>
@@ -142,7 +143,8 @@ class _MagicTrendChartState extends State<MagicTrendChart> {
                         yUnit: widget.yUnit,
                         maxY: maxY,
                         hoverIndex: _hoverIndex,
-                        gridColor: scheme.outlineVariant.withValues(alpha: 0.35),
+                        gridColor:
+                            scheme.outlineVariant.withValues(alpha: 0.35),
                         labelColor: scheme.onSurfaceVariant,
                         tooltipBg: scheme.inverseSurface,
                         tooltipFg: scheme.onInverseSurface,
@@ -234,8 +236,8 @@ class _TrendChartPainter extends CustomPainter {
           ),
           textDirection: TextDirection.ltr,
         )..layout();
-        final clampedX = (x - tp.width / 2)
-            .clamp(leftPad, leftPad + chartW - tp.width);
+        final clampedX =
+            (x - tp.width / 2).clamp(leftPad, leftPad + chartW - tp.width);
         tp.paint(canvas, Offset(clampedX, topPad + chartH + 6));
       }
     }

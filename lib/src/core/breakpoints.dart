@@ -19,29 +19,46 @@ extension BreakpointClassX on BreakpointClass {
   bool get isDesktop => isExpanded || isLarge;
 }
 
-/// Configuration defining the width thresholds for breakpoint classifications.
+/// Configuration defining the exclusive upper width bounds for breakpoint
+/// classifications.
+///
+/// By default:
+/// - `compact`: `width < 600.0`
+/// - `medium`: `600.0 <= width < 1024.0`
+/// - `expanded`: `1024.0 <= width < 1440.0`
+/// - `large`: `width >= 1440.0`
 @immutable
 class BreakpointConfig {
+  /// Creates a [BreakpointConfig] with exclusive upper bounds.
   const BreakpointConfig({
-    this.compactMax = 599.0,
-    this.mediumMax = 1023.0,
-    this.expandedMax = 1439.0,
+    this.compactMax = 600.0,
+    this.mediumMax = 1024.0,
+    this.expandedMax = 1440.0,
   }) : assert(
           compactMax < mediumMax && mediumMax < expandedMax,
           'Breakpoint thresholds must be strictly ascending.',
         );
 
+  /// Exclusive upper width bound for [BreakpointClass.compact]
+  /// (`width < compactMax`).
   final double compactMax;
+
+  /// Exclusive upper width bound for [BreakpointClass.medium]
+  /// (`compactMax <= width < mediumMax`).
   final double mediumMax;
+
+  /// Exclusive upper width bound for [BreakpointClass.expanded]
+  /// (`mediumMax <= width < expandedMax`). Widths `>= expandedMax` resolve to
+  /// [BreakpointClass.large].
   final double expandedMax;
 
   /// Resolves the active [BreakpointClass] based on logical pixel width.
   BreakpointClass resolve(double width) {
-    if (width <= compactMax) {
+    if (width < compactMax) {
       return BreakpointClass.compact;
-    } else if (width <= mediumMax) {
+    } else if (width < mediumMax) {
       return BreakpointClass.medium;
-    } else if (width <= expandedMax) {
+    } else if (width < expandedMax) {
       return BreakpointClass.expanded;
     } else {
       return BreakpointClass.large;

@@ -12,6 +12,7 @@ class MagicSearchBar extends StatefulWidget {
     this.onSubmitted,
     this.onFilterTap,
     this.filterIcon = Icons.tune_rounded,
+    this.filterTooltip = 'Filter',
     this.backgroundColor,
     this.borderRadius,
   });
@@ -22,6 +23,9 @@ class MagicSearchBar extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final VoidCallback? onFilterTap;
   final IconData filterIcon;
+
+  /// Tooltip for the optional filter button.
+  final String filterTooltip;
   final Color? backgroundColor;
   final BorderRadius? borderRadius;
 
@@ -91,7 +95,7 @@ class _MagicSearchBarState extends State<MagicSearchBar> {
                   onPressed: widget.onFilterTap,
                   icon: Icon(widget.filterIcon,
                       color: scheme.onSurfaceVariant, size: 19),
-                  tooltip: 'Filter',
+                  tooltip: widget.filterTooltip,
                 ),
             ],
           ),

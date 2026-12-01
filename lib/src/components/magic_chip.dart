@@ -47,7 +47,9 @@ class _MagicChipState extends State<MagicChip> {
 
     final baseBg = widget.selected
         ? (widget.selectedColor ?? scheme.primary)
-        : (_hovered ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest);
+        : (_hovered
+            ? scheme.surfaceContainerLow
+            : scheme.surfaceContainerLowest);
     final fg = widget.selected
         ? (widget.selectedForegroundColor ?? scheme.onPrimary)
         : scheme.onSurface;
@@ -63,12 +65,15 @@ class _MagicChipState extends State<MagicChip> {
       onShowHoverHighlight: (v) => setState(() => _hovered = v),
       onShowFocusHighlight: (v) => setState(() => _focused = v),
       child: Listener(
-        onPointerDown:
-            widget.onTap != null ? (_) => setState(() => _pressed = true) : null,
-        onPointerUp:
-            widget.onTap != null ? (_) => setState(() => _pressed = false) : null,
-        onPointerCancel:
-            widget.onTap != null ? (_) => setState(() => _pressed = false) : null,
+        onPointerDown: widget.onTap != null
+            ? (_) => setState(() => _pressed = true)
+            : null,
+        onPointerUp: widget.onTap != null
+            ? (_) => setState(() => _pressed = false)
+            : null,
+        onPointerCancel: widget.onTap != null
+            ? (_) => setState(() => _pressed = false)
+            : null,
         child: AnimatedScale(
           scale: (_pressed && !disableMotion) ? 0.96 : 1.0,
           duration: tokens.fastDuration,
@@ -94,7 +99,9 @@ class _MagicChipState extends State<MagicChip> {
                     ),
               boxShadow: _focused
                   ? tokens.focusRingShadow(scheme.primary, alpha: 0.2)
-                  : (widget.selected ? tokens.subtleShadow(scheme.shadow) : null),
+                  : (widget.selected
+                      ? tokens.subtleShadow(scheme.shadow)
+                      : null),
             ),
             child: Material(
               type: MaterialType.transparency,

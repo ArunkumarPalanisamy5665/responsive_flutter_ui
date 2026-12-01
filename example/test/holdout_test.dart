@@ -27,7 +27,15 @@ import 'support/fonts.dart';
 void main() {
   setUpAll(loadTestFonts);
 
-  final outDir = Directory('test/holdout');
+  final updateHoldout = Platform.environment['UPDATE_HOLDOUT'] == '1';
+  final outDir = updateHoldout
+      ? Directory('test/holdout')
+      : Directory.systemTemp.createTempSync('magic_holdout_');
+  if (!updateHoldout) {
+    tearDownAll(() {
+      if (outDir.existsSync()) outDir.deleteSync(recursive: true);
+    });
+  }
 
   Future<void> capture(
     WidgetTester tester,

@@ -124,7 +124,9 @@ class _ShadcnSwitch extends StatelessWidget {
         child: AnimatedAlign(
           duration: tokens.fastDuration,
           curve: tokens.defaultCurve,
-          alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+          alignment: value
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
           child: Container(
             width: 16,
             height: 16,

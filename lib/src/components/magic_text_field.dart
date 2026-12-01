@@ -24,6 +24,9 @@ class MagicTextField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.validator,
+    this.showPasswordTooltip = 'Show',
+    this.hidePasswordTooltip = 'Hide',
+    this.clearTooltip = 'Clear',
   });
 
   final TextEditingController? controller;
@@ -43,6 +46,15 @@ class MagicTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+
+  /// Tooltip for showing masked text when [obscureText] is true.
+  final String showPasswordTooltip;
+
+  /// Tooltip for hiding unmasked text when [obscureText] is true.
+  final String hidePasswordTooltip;
+
+  /// Tooltip for the clear button when [clearable] is true.
+  final String clearTooltip;
   final FormFieldValidator<String>? validator;
 
   @override
@@ -105,7 +117,8 @@ class _MagicTextFieldState extends State<MagicTextField> {
     Widget? suffix = widget.suffixIcon;
     if (widget.obscureText) {
       suffix = IconButton(
-        tooltip: _obscured ? 'Show' : 'Hide',
+        tooltip:
+            _obscured ? widget.showPasswordTooltip : widget.hidePasswordTooltip,
         icon: Icon(
           _obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
           size: 20,
@@ -115,7 +128,7 @@ class _MagicTextFieldState extends State<MagicTextField> {
       );
     } else if (widget.clearable && _ctrl.text.isNotEmpty && widget.enabled) {
       suffix = IconButton(
-        tooltip: 'Clear',
+        tooltip: widget.clearTooltip,
         icon:
             Icon(Icons.close_rounded, size: 18, color: scheme.onSurfaceVariant),
         onPressed: () {

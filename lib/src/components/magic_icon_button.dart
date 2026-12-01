@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../extensions/context_extensions.dart';
 
@@ -147,49 +149,63 @@ class _MagicIconButtonState extends State<MagicIconButton> {
                     ? tokens.focusRingShadow(scheme.primary, alpha: 0.2)
                     : null,
               ),
-          child: Material(
-            type: MaterialType.transparency,
-            borderRadius: radius,
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: enabled ? widget.onPressed : null,
-              borderRadius: radius,
-              child: Stack(
-                alignment: Alignment.center,
-                children: <Widget>[
-                  if (widget.loading)
-                    SizedBox(
-                      width: _iconSize - 2,
-                      height: _iconSize - 2,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: fg,
-                      ),
-                    )
-                  else
-                    Icon(widget.icon, size: _iconSize, color: fg),
-                  if (widget.showDot)
-                    Positioned(
-                      right: 8,
-                      top: 8,
-                      child: Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: widget.dotColor ?? scheme.primary,
-                          shape: BoxShape.circle,
+              child: Material(
+                type: MaterialType.transparency,
+                borderRadius: radius,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: enabled ? widget.onPressed : null,
+                  borderRadius: radius,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      if (widget.loading)
+                        SizedBox(
+                          width: _iconSize - 2,
+                          height: _iconSize - 2,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: fg,
+                          ),
+                        )
+                      else
+                        Icon(widget.icon, size: _iconSize, color: fg),
+                      if (widget.showDot)
+                        PositionedDirectional(
+                          end: 8,
+                          top: 8,
+                          child: Container(
+                            width: 7,
+                            height: 7,
+                            decoration: BoxDecoration(
+                              color: widget.dotColor ?? scheme.primary,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                ],
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
         ),
       ),
-    ),
-    ),
     );
+
+    final hitDimension =
+        context.isDesktop ? _dimension : math.max(_dimension, 48.0);
+    if (hitDimension > _dimension) {
+      button = GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: enabled ? widget.onPressed : null,
+        child: SizedBox(
+          width: hitDimension,
+          height: hitDimension,
+          child: Center(child: button),
+        ),
+      );
+    }
 
     if (widget.tooltip != null) {
       button = Tooltip(message: widget.tooltip!, child: button);

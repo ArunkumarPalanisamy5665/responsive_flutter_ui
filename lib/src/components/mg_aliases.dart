@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../core/config.dart';
+import '../core/inherited_magic.dart';
 import '../core/magic_adaptive.dart';
+import '../core/magic_adaptive_app.dart';
 import '../debug/debug_overlay.dart';
 import '../design/design_presets.dart';
 import '../design/tone.dart';
 import '../extensions/num_extensions.dart';
+import '../typography/fluid_typography.dart';
 import '../layouts/adaptive_container.dart';
 import '../layouts/adaptive_dialog.dart';
 import '../layouts/adaptive_foldable.dart';
 import '../layouts/adaptive_master_detail.dart';
 import '../layouts/adaptive_scaffold.dart';
+import '../layouts/magic_grid_view.dart';
+import '../layouts/magic_list_view.dart';
 import '../layouts/magic_scaled_box.dart';
 import '../layouts/magic_split_view.dart';
 import '../layouts/responsive_layout.dart';
@@ -36,8 +41,12 @@ import 'magic_command_bar.dart';
 import 'magic_context_menu.dart';
 import 'magic_data_table.dart';
 import 'magic_date_picker_field.dart';
+import 'magic_device_tile.dart';
+import 'magic_donut_chart.dart';
 import 'magic_dropdown.dart';
 import 'magic_empty_state.dart';
+import 'magic_energy_flow.dart';
+import 'magic_energy_meter.dart';
 import 'magic_icon_button.dart';
 import 'magic_info_pill.dart';
 import 'magic_otp_field.dart';
@@ -66,12 +75,15 @@ import 'magic_time_picker_field.dart';
 import 'magic_toast.dart';
 import 'magic_tooltip.dart';
 import 'magic_tree_view.dart';
+import 'magic_trend_chart.dart';
 
 // ---------------------------------------------------------------------------
 // Short `MG*` aliases for fast, developer-friendly usage.
 // ---------------------------------------------------------------------------
 
 // Pack 1: Layout & Navigation
+typedef MGApp = MagicAdaptiveApp;
+typedef MGScope = MagicAdaptiveScope;
 typedef MGAdaptive = MagicAdaptive;
 typedef MGConfig = MagicAdaptiveConfig;
 typedef MGScaffold = AdaptiveScaffold;
@@ -80,11 +92,17 @@ typedef MGLayout = ResponsiveLayout;
 typedef MGVisibility = ResponsiveVisibility;
 typedef MGOverflowGuard = SmartOverflowGuard;
 typedef MGGap = MagicGap;
-typedef MGMasterDetail = AdaptiveMasterDetail;
+typedef MGGapBox = MagicGapBox;
+typedef MGMasterDetail<T> = AdaptiveMasterDetail<T>;
 typedef MGTwoPane = AdaptiveTwoPane;
+@Deprecated('Use MGGridView or SmartGrid instead')
 typedef MGGrid = SmartGrid;
+typedef MGSliverGrid = SliverSmartGrid;
+typedef MGGridView = MagicGridView;
+typedef MGListView = MagicListView;
 typedef MGMasonryGrid = SmartMasonryGrid;
 typedef MGFlex = SmartFlex;
+typedef MGFlexItem = SmartFlexItem;
 typedef MGSplitView = MagicSplitView;
 typedef MGScaledBox = MagicScaledBox;
 typedef MGPageHeader = MagicPageHeader;
@@ -117,6 +135,7 @@ typedef MGRadioGroup<T> = MagicRadioGroup<T>;
 typedef MGCard = AdaptiveCard;
 typedef MGPanel = MagicPanel;
 typedef MGText = AdaptiveText;
+typedef MGFluidText = FluidText;
 typedef MGImage = AdaptiveImage;
 typedef MGAvatar = MagicAvatar;
 typedef MGBadge = MagicBadge;
@@ -130,6 +149,11 @@ typedef MGDataTable<T> = MagicDataTable<T>;
 typedef MGPagination = MagicPagination;
 typedef MGAccordion = MagicAccordion;
 typedef MGCarousel = MagicCarousel;
+typedef MGTrendChart = MagicTrendChart;
+typedef MGDonutChart = MagicDonutChart;
+typedef MGEnergyFlow = MagicEnergyFlow;
+typedef MGEnergyMeter = MagicEnergyMeter;
+typedef MGDeviceTile = MagicDeviceTile;
 
 // Pack 5: Feedback, Overlays & Popups
 typedef MGSkeleton = MagicSkeleton;
@@ -139,6 +163,7 @@ typedef MGToast = MagicToast;
 typedef MGTooltip = MagicTooltip;
 typedef MGContextMenu = MagicContextMenu;
 typedef MGDialog = AdaptiveDialog;
+typedef MGBottomSheet = MagicBottomSheet;
 
 // Pack 6: Theme, Motion & Debug
 typedef MGTheme = MagicThemeFactory;

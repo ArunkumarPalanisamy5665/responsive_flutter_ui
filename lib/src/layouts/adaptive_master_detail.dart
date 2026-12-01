@@ -147,7 +147,7 @@ class _AdaptiveMasterDetailState<T> extends State<AdaptiveMasterDetail<T>> {
   double _breakpoint(BuildContext context) {
     if (widget.splitBreakpoint != null) return widget.splitBreakpoint!;
     final config = MagicAdaptiveScope.maybeOf(context)?.config;
-    return (config?.breakpoints ?? const BreakpointConfig()).compactMax + 1;
+    return (config?.breakpoints ?? const BreakpointConfig()).compactMax;
   }
 
   void _select(BuildContext context, T item, MasterDetailMode mode) {

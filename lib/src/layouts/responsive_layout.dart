@@ -19,7 +19,7 @@ class ResponsiveLayout extends StatelessWidget {
   /// Widget displayed on mobile viewports (< 600dp).
   final Widget mobile;
 
-  /// Optional widget displayed on tablet viewports (600-1023dp). Defaults to [mobile].
+  /// Optional widget displayed on tablet viewports (`600 <= width < 1024dp`). Defaults to [mobile].
   final Widget? tablet;
 
   /// Optional widget displayed on desktop viewports (>= 1024dp). Defaults to [tablet] or [mobile].

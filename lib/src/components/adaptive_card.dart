@@ -112,16 +112,16 @@ class _AdaptiveCardState extends State<AdaptiveCard> {
       cardContent = Stack(
         children: <Widget>[
           cardContent,
-          Positioned(
-            left: 0,
+          PositionedDirectional(
+            start: 0,
             top: 10,
             bottom: 10,
             width: 3,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: widget.accentEdgeColor,
-                borderRadius: const BorderRadius.horizontal(
-                  right: Radius.circular(3),
+                borderRadius: const BorderRadiusDirectional.horizontal(
+                  end: Radius.circular(3),
                 ),
               ),
             ),
@@ -183,16 +183,13 @@ class _AdaptiveCardState extends State<AdaptiveCard> {
       );
     }
 
-    if (widget.onTap != null || context.isDesktop) {
-      return MouseRegion(
-        cursor:
-            widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
-        onEnter: (_) => setState(() => _isHovered = true),
-        onExit: (_) => setState(() => _isHovered = false),
-        child: result,
-      );
-    }
-
-    return result;
+    final enableHover = widget.onTap != null || context.isDesktop;
+    return MouseRegion(
+      cursor:
+          widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+      onEnter: enableHover ? (_) => setState(() => _isHovered = true) : null,
+      onExit: enableHover ? (_) => setState(() => _isHovered = false) : null,
+      child: result,
+    );
   }
 }

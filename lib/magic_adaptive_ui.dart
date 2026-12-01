@@ -26,6 +26,8 @@ export 'src/layouts/adaptive_dialog.dart';
 export 'src/layouts/adaptive_foldable.dart';
 export 'src/layouts/adaptive_master_detail.dart';
 export 'src/layouts/adaptive_scaffold.dart';
+export 'src/layouts/magic_grid_view.dart';
+export 'src/layouts/magic_list_view.dart';
 export 'src/layouts/magic_scaled_box.dart';
 export 'src/layouts/magic_split_view.dart';
 export 'src/layouts/responsive_layout.dart';
@@ -87,6 +89,8 @@ export 'src/components/mg_aliases.dart';
 export 'src/components/magic_energy_meter.dart';
 export 'src/components/magic_energy_flow.dart';
 export 'src/components/magic_donut_chart.dart';
+export 'src/components/magic_trend_chart.dart';
+export 'src/components/magic_device_tile.dart';
 
 // Design
 export 'src/design/design_presets.dart';

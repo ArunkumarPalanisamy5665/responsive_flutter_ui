@@ -115,8 +115,8 @@ class MagicDeviceTile extends StatelessWidget {
                         value: shareFraction!.clamp(0.0, 1.0),
                         minHeight: 5,
                         backgroundColor: scheme.surfaceContainerHighest,
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(toneColors.foreground),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            toneColors.foreground),
                       ),
                     ),
                   ),

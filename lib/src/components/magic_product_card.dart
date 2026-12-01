@@ -47,7 +47,7 @@ class MagicProductCard extends StatelessWidget {
         children: <Widget>[
           if (onFavoriteTap != null)
             Align(
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.topEnd,
               child: Material(
                 color: isFavorite
                     ? scheme.errorContainer.withValues(alpha: 0.65)
