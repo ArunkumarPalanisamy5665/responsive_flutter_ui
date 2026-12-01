@@ -1,0 +1,33 @@
+name: magic_adaptive_ui_cli
+description: Screenshot-driven UI upgrade engine for magic_adaptive_ui. Analyses Flutter screens with the resolved Dart AST, applies presentation-only transformations, and supports transactional revert.
+version: 0.1.0
+publish_to: "none"
+
+# A separate package on purpose. It needs `analyzer`, which is large and a
+# frequent source of version conflicts (build_runner, freezed, json_serializable
+# and custom_lint all pin it). Keeping it here means magic_adaptive_ui itself
+# stays dependency-free, so adding the runtime package can never break an app's
+# dependency resolution.
+#
+# Consumers add it as a dev_dependency:
+#   dev_dependencies:
+#     magic_adaptive_ui_cli:
+#       path: ../magic_adaptive_ui/cli
+#   dart run magic_adaptive_ui_cli:upgrade --screen=HomeScreen
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  analyzer: ">=6.4.0 <9.0.0"
+  crypto: ^3.0.0
+  path: ^1.9.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0
+
+executables:
+  magic_upgrade: upgrade
+  magic_revert: revert
+  magic_history: history

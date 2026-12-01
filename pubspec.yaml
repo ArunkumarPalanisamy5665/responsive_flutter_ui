@@ -1,28 +1,62 @@
-name: magic_adaptive_ui_example
-description: Demonstrates how to use magic_adaptive_ui for responsive and adaptive Flutter apps.
-publish_to: "none"
+name: magic_adaptive_ui
+description: Zero-dependency responsive and adaptive UI engine for Flutter. Fluid typography, smart grids and flexes, adaptive navigation, M3 design presets and a live debug HUD.
 version: 1.0.0
+# No homepage/repository/issue_tracker yet. pub.dev awards a few points for a
+# verifiable repository link, so add them once a public repo exists:
+#   homepage: https://<host>/<owner>/magic_adaptive_ui
+#   repository: https://<host>/<owner>/magic_adaptive_ui
+#   issue_tracker: https://<host>/<owner>/magic_adaptive_ui/issues
+# Publishing dead links costs more than omitting them.
+topics:
+  - responsive
+  - adaptive
+  - layout
+  - ui
+  - design-system
 
+# Floor chosen from the newest framework APIs this package uses:
+# Color.withValues, CardThemeData and DialogThemeData all landed in
+# Flutter 3.27. TextScaler.clamp requires 3.16, WidgetStatePropertyAll and
+# ColorScheme.surfaceContainerHighest require 3.22.
 environment:
-  sdk: ^3.13.4
-  flutter: ">=3.16.0"
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  magic_adaptive_ui:
-    path: ../
-
-dev_dependencies:
+  # Only for `package:magic_adaptive_ui/testing.dart`, the responsive test
+  # helpers. It is an SDK package, so this pulls in no third-party code and
+  # nothing is downloaded; an app that never imports testing.dart does not
+  # ship a byte of it.
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
+  # For @isTestGroup on testAdaptiveWidgets, so an IDE treats it as a
+  # group rather than a plain call.
+  meta: ^1.15.0
+
+dev_dependencies:
+  # flutter_test is a normal dependency above, for testing.dart.
+  flutter_lints: ^5.0.0
 
 flutter:
-  uses-material-design: true
-  # The lab screen loads these as input for the screenshot workflow. They are
-  # the same files tool/benchmark.py measures against, so what the lab shows
-  # and what the benchmark reports are the same references.
-  assets:
-    - test/screenshots/
 
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
+
+screenshots:
+  - description: "Clinical dashboard at a compact phone width, with bottom navigation."
+    path: doc/screenshots/1_compact_mobile.png
+  - description: "The same screen at tablet width: the grid reflows and navigation becomes a rail."
+    path: doc/screenshots/2_tablet_medium.png
+  - description: "Desktop width, showing the permanent side navigation and clamped content width."
+    path: doc/screenshots/3_desktop_expanded.png
+  - description: "AdaptiveTwoPane splitting across a foldable hinge."
+    path: doc/screenshots/4_foldable_two_pane.png
+  - description: "The live debug HUD reporting breakpoint, viewport size and scale factors."
+    path: doc/screenshots/5_debug_hud_overlay.png

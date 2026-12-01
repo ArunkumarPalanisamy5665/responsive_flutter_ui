@@ -1,0 +1,97 @@
+library;
+
+// Core
+export 'src/core/breakpoints.dart';
+export 'src/core/config.dart';
+export 'src/core/inherited_magic.dart';
+export 'src/core/magic_adaptive.dart';
+export 'src/core/magic_adaptive_app.dart';
+export 'src/core/magic_adaptive_registry.dart';
+export 'src/core/metrics.dart';
+export 'src/core/scale_engine.dart';
+
+// Extensions
+export 'src/extensions/context_extensions.dart';
+export 'src/extensions/num_extensions.dart';
+export 'src/extensions/widget_extensions.dart';
+
+// Typography
+export 'src/typography/fluid_text_theme.dart';
+export 'src/typography/fluid_typography.dart';
+export 'src/typography/typography_tokens.dart';
+
+// Layouts
+export 'src/layouts/adaptive_container.dart';
+export 'src/layouts/adaptive_dialog.dart';
+export 'src/layouts/adaptive_foldable.dart';
+export 'src/layouts/adaptive_master_detail.dart';
+export 'src/layouts/adaptive_scaffold.dart';
+export 'src/layouts/magic_scaled_box.dart';
+export 'src/layouts/magic_split_view.dart';
+export 'src/layouts/responsive_layout.dart';
+export 'src/layouts/responsive_visibility.dart';
+export 'src/layouts/smart_flex.dart';
+export 'src/layouts/smart_grid.dart';
+export 'src/layouts/smart_masonry_grid.dart';
+export 'src/layouts/smart_overflow_guard.dart';
+
+// Components
+export 'src/components/adaptive_button.dart';
+export 'src/components/adaptive_card.dart';
+export 'src/components/adaptive_image.dart';
+export 'src/components/adaptive_text.dart';
+export 'src/components/magic_accordion.dart';
+export 'src/components/magic_animations.dart';
+export 'src/components/magic_avatar.dart';
+export 'src/components/magic_badge.dart';
+export 'src/components/magic_bottom_sheet.dart';
+export 'src/components/magic_breadcrumbs.dart';
+export 'src/components/magic_calendar.dart';
+export 'src/components/magic_carousel.dart';
+export 'src/components/magic_chip.dart';
+export 'src/components/magic_command_bar.dart';
+export 'src/components/magic_context_menu.dart';
+export 'src/components/magic_data_table.dart';
+export 'src/components/magic_date_picker_field.dart';
+export 'src/components/magic_dropdown.dart';
+export 'src/components/magic_empty_state.dart';
+export 'src/components/magic_icon_button.dart';
+export 'src/components/magic_info_pill.dart';
+export 'src/components/magic_otp_field.dart';
+export 'src/components/magic_page_header.dart';
+export 'src/components/magic_pagination.dart';
+export 'src/components/magic_panel.dart';
+export 'src/components/magic_popover.dart';
+export 'src/components/magic_product_card.dart';
+export 'src/components/magic_progress_banner.dart';
+export 'src/components/magic_promo_banner.dart';
+export 'src/components/magic_responsive_hero.dart';
+export 'src/components/magic_search_bar.dart';
+export 'src/components/magic_section_header.dart';
+export 'src/components/magic_segmented_control.dart';
+export 'src/components/magic_selection_groups.dart';
+export 'src/components/magic_skeleton.dart';
+export 'src/components/magic_slider.dart';
+export 'src/components/magic_stat_card.dart';
+export 'src/components/magic_state_view.dart';
+export 'src/components/magic_stepper.dart';
+export 'src/components/magic_switch_tile.dart';
+export 'src/components/magic_tabs.dart';
+export 'src/components/magic_text_field.dart';
+export 'src/components/magic_theme_switcher.dart';
+export 'src/components/magic_time_picker_field.dart';
+export 'src/components/magic_toast.dart';
+export 'src/components/magic_tooltip.dart';
+export 'src/components/magic_tree_view.dart';
+export 'src/components/mg_aliases.dart';
+export 'src/components/magic_energy_meter.dart';
+export 'src/components/magic_energy_flow.dart';
+export 'src/components/magic_donut_chart.dart';
+
+// Design
+export 'src/design/design_presets.dart';
+export 'src/design/design_tokens.dart';
+export 'src/design/tone.dart';
+
+// Debug
+export 'src/debug/debug_overlay.dart';

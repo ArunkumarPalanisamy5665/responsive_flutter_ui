@@ -1,0 +1,306 @@
+[
+  {
+    "name": "01_mobile_modern_light",
+    "size": [
+      390,
+      844
+    ],
+    "region_source": "text",
+    "cards": 5,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 5,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 25
+  },
+  {
+    "name": "02_mobile_modern_dark",
+    "size": [
+      390,
+      844
+    ],
+    "region_source": "text",
+    "cards": 5,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 5,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 24
+  },
+  {
+    "name": "03_tablet_modern_light",
+    "size": [
+      834,
+      1112
+    ],
+    "region_source": "text",
+    "cards": 9,
+    "grid": 1,
+    "row": 1,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 4,
+    "nav_measured": false,
+    "depth": 5,
+    "ir_valid": true,
+    "ocr_lines": 51
+  },
+  {
+    "name": "04_desktop_modern_light",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "text",
+    "cards": 10,
+    "grid": 1,
+    "row": 2,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 5,
+    "nav_measured": true,
+    "depth": 6,
+    "ir_valid": true,
+    "ocr_lines": 59
+  },
+  {
+    "name": "05_desktop_modern_dark",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "text",
+    "cards": 10,
+    "grid": 1,
+    "row": 2,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 4,
+    "nav_measured": true,
+    "depth": 6,
+    "ir_valid": true,
+    "ocr_lines": 60
+  },
+  {
+    "name": "06_desktop_premium_light",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "fill",
+    "cards": 6,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 6,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 57
+  },
+  {
+    "name": "07_desktop_minimal_light",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "text",
+    "cards": 9,
+    "grid": 1,
+    "row": 2,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 6,
+    "nav_measured": true,
+    "depth": 6,
+    "ir_valid": true,
+    "ocr_lines": 58
+  },
+  {
+    "name": "08_desktop_enterprise_dark",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "text",
+    "cards": 10,
+    "grid": 1,
+    "row": 2,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 6,
+    "nav_measured": true,
+    "depth": 6,
+    "ir_valid": true,
+    "ocr_lines": 58
+  },
+  {
+    "name": "09_desktop_grid_tab",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "text",
+    "cards": 12,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 0,
+    "unsupported": 0,
+    "nav": 6,
+    "nav_measured": true,
+    "depth": 3,
+    "ir_valid": true,
+    "ocr_lines": 35
+  },
+  {
+    "name": "10_mobile_debug_hud",
+    "size": [
+      390,
+      844
+    ],
+    "region_source": "text",
+    "cards": 7,
+    "grid": 1,
+    "row": 1,
+    "image": 0,
+    "icon": 1,
+    "unsupported": 0,
+    "nav": 5,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 26
+  },
+  {
+    "name": "11_desktop_premium_saas_light",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "fill",
+    "cards": 7,
+    "grid": 2,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 5,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 59
+  },
+  {
+    "name": "12_mobile_premium_saas_light",
+    "size": [
+      390,
+      844
+    ],
+    "region_source": "fill",
+    "cards": 4,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 5,
+    "nav_measured": true,
+    "depth": 3,
+    "ir_valid": true,
+    "ocr_lines": 25
+  },
+  {
+    "name": "13_desktop_premium_saas_dark",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "fill",
+    "cards": 7,
+    "grid": 2,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 4,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 60
+  },
+  {
+    "name": "14_desktop_luxury_minimal_light",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "text",
+    "cards": 11,
+    "grid": 0,
+    "row": 3,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 6,
+    "nav_measured": true,
+    "depth": 6,
+    "ir_valid": true,
+    "ocr_lines": 56
+  },
+  {
+    "name": "15_desktop_modern_fintech_light",
+    "size": [
+      1440,
+      900
+    ],
+    "region_source": "fill",
+    "cards": 6,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 4,
+    "nav_measured": true,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 60
+  },
+  {
+    "name": "16_tablet_premium_saas_light",
+    "size": [
+      834,
+      1112
+    ],
+    "region_source": "fill",
+    "cards": 7,
+    "grid": 1,
+    "row": 0,
+    "image": 0,
+    "icon": 2,
+    "unsupported": 0,
+    "nav": 4,
+    "nav_measured": false,
+    "depth": 4,
+    "ir_valid": true,
+    "ocr_lines": 51
+  }
+]

@@ -1,0 +1,6 @@
+# `live` marks the tests that need a real model runtime. They are skipped
+# unless MAGIC_LIVE_MODEL=1, and declaring the tag here keeps the normal run
+# free of "tag was used that wasn't specified" warnings.
+tags:
+  live:
+    skip: false

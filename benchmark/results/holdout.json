@@ -1,0 +1,52 @@
+[
+  {
+    "name": "h1_mobile_contact_list",
+    "size": "390x844",
+    "truth": 5,
+    "found": 5,
+    "matched": 5,
+    "mean_iou": 0.9538455992488795,
+    "spurious": 0,
+    "source": "text"
+  },
+  {
+    "name": "h2_desktop_kanban",
+    "size": "1440x900",
+    "truth": 8,
+    "found": 5,
+    "matched": 3,
+    "mean_iou": 0.37116471685131736,
+    "spurious": 2,
+    "source": "text"
+  },
+  {
+    "name": "h3_tablet_settings_form",
+    "size": "834x1112",
+    "truth": 3,
+    "found": 3,
+    "matched": 2,
+    "mean_iou": 0.520881313760374,
+    "spurious": 1,
+    "source": "text"
+  },
+  {
+    "name": "h4_mobile_feed_dark",
+    "size": "390x844",
+    "truth": 3,
+    "found": 3,
+    "matched": 3,
+    "mean_iou": 1.0,
+    "spurious": 0,
+    "source": "fill"
+  },
+  {
+    "name": "h5_desktop_report_rows",
+    "size": "1440x900",
+    "truth": 7,
+    "found": 4,
+    "matched": 4,
+    "mean_iou": 0.5298257141530357,
+    "spurious": 0,
+    "source": "text"
+  }
+]
